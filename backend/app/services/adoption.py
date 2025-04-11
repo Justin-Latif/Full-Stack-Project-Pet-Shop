@@ -1,4 +1,6 @@
 class AdoptionService:
+    """AdoptionService class"""
+
     # Simulated in-memory storage for applications
     next_id = 3
     applications = [
@@ -35,7 +37,7 @@ class AdoptionService:
         AdoptionService.applications.append(application)
         AdoptionService.next_id += 1
         return application
-    
+
     @staticmethod
     def get_application_status_by_user(user_id):
         # Find the latest application by this user

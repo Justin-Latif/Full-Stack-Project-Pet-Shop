@@ -1,5 +1,7 @@
 """AuthService class"""
 class AuthService:
+    """AuthService class"""
+
     def __init__(self):
         pass
 
@@ -9,14 +11,14 @@ class AuthService:
         "user": {"password": "password", "user_id": 2}
     }
 
-    @staticmethod
     def login(self, username, password):
+
         # Check if user exists in mock data
         user = AuthService.MOCK_USERS.get(username)
-        
+
         if not user or user['password'] != password:
             return {"error": "Invalid username or password"}, 401
-        
+
         # Return mock success response
         return {
             "token": f"mock-token-{username}",
