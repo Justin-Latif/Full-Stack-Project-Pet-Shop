@@ -8,5 +8,5 @@ admin_bp = Blueprint('admin', __name__)
 def update_application_status(app_id):
     data = request.get_json()
     new_status = data.get('status')  # should be either 'approved' or 'rejected'
-    result = AdminService.update_application_status(app_id, new_status)
+    AdminService.update_application_status(app_id, new_status)
     return {'message': 'Application status updated'}, 200
