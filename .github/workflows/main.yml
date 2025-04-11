@@ -8,7 +8,7 @@ on:
 
 jobs:
   # Each job runs in parallel
-  name_your_job_whatever_you_want:
+  pylint_and_pytest:
     # runs-on indicates which GitHub "Runners" will run this CICD pipeline
     # For all CSE-2102 repos, just use the following line as is
     runs-on: self-hosted
