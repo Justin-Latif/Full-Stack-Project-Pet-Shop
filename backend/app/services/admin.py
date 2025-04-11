@@ -9,6 +9,4 @@ class AdminService():
                 if new_status.lower() in ['approved', 'rejected']:
                     app['status'] = new_status.lower()
                     return app
-                else:
-                    return {'error': 'Invalid status value. Use "approved" or "rejected".'}
         return {'error': 'Application not found'}
