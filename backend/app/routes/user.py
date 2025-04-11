@@ -6,7 +6,7 @@ user_bp = Blueprint('user', __name__)
 
 @user_bp.route('/<int:user_id>', methods=['GET'])
 def get_user(user_id):
-    user = UserService.get_UserProfile(user_id)
+    user = UserService.get_user_profile(user_id)
 
     if not user:
         return jsonify({"error": "User not found"}), 404
@@ -19,7 +19,7 @@ def get_user(user_id):
 def update_user(user_id):
     data = request.get_json()
 
-    success = UserService.update_profile(user_id, data)
+    success = UserService.update_user_profile(user_id, data)
     if not success:
         return jsonify({"error": "User not found"}), 404
  
