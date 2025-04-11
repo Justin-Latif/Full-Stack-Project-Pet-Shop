@@ -6,7 +6,7 @@ class AdminService():
     def __init__(self):
         pass
 
-    def update_application_status(app_id, new_status):
+    def update_application_status(self, app_id, new_status):
         for app in AdoptionService.applications:
             if app['id'] == app_id:
                 if new_status.lower() in ['approved', 'rejected']:

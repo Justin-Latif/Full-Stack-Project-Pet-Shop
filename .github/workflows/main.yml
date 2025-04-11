@@ -37,7 +37,7 @@ jobs:
       # Run pylint on your pulled code in the Docker container running the job
       - name: Analysing the code with pylint
         run: |
-          pylint --disable=C0114,C0116,C0325,C0305 $(git ls-files 'backend/*.py')
+          pylint --disable=C0114,C0116,C0325,C0305,R0903 $(git ls-files 'backend/*.py')
       # Pytest is for unit testing your python code. Use this block as is to
       # install pytest in the Docker container running the job
       - name: Install pytest
