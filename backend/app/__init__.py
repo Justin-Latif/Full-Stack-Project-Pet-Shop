@@ -2,7 +2,6 @@ import os
 from flask import Flask
 from dotenv import load_dotenv
 
-
 # from app.extensions import db
 from app.routes.auth import auth_bp
 from app.routes.admin import admin_bp
