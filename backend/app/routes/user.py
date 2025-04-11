@@ -15,7 +15,7 @@ def get_user(user_id):
 
 
 # update user info
-@user_bp.route('/<int:user_id>', methods=['PUT'])
+@user_bp.route('/update/<int:user_id>', methods=['PUT'])
 def update_user(user_id):
     data = request.get_json()
 
@@ -26,7 +26,7 @@ def update_user(user_id):
     return jsonify({"message": "User info updated"}), 200
 
 
-@user_bp.route('/<int:user_id>', methods=['DELETE'])
+@user_bp.route('/delete/<int:user_id>', methods=['DELETE'])
 def delete_user(user_id):
     success = UserService.delete_user_account(user_id)
     if not success:
