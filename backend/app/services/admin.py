@@ -1,6 +1,10 @@
 from app.services.adoption import AdoptionService
 
 class AdminService():
+    """AdminService class"""
+
+    def __init__(self):
+        pass
 
     @staticmethod
     def update_application_status(app_id, new_status):

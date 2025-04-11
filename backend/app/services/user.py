@@ -1,4 +1,6 @@
 class UserService:
+    """UserService class"""
+
     # Mock user "database"
     mock_users = {
         1: {
@@ -25,16 +27,16 @@ class UserService:
         user = UserService.mock_users.get(user_id)
         if not user:
             return False
-        
+
         user["username"] = data.get("username", user["username"])
         user["email"] = data.get("email", user["email"])
-        
+
         return True
 
     @staticmethod
     def delete_user_account(user_id):
         if user_id not in UserService.mock_users:
             return False
-        
+
         del UserService.mock_users[user_id]
         return True
