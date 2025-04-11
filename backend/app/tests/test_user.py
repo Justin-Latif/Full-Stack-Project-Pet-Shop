@@ -15,7 +15,7 @@ def test_update_user_success(client):
         "username": "new_username",
         "email": "new_email@example.com"
     }
-    response = client.put('/api/user/1',
+    response = client.put('/api/user/update/1',
                           data=json.dumps(payload),
                           content_type='application/json')
     assert response.status_code == 200
@@ -24,15 +24,15 @@ def test_update_user_not_found(client):
     payload = {
         "username": "should_not_update"
     }
-    response = client.put('/api/user/999',
+    response = client.put('/api/user/update/999',
                           data=json.dumps(payload),
                           content_type='application/json')
     assert response.status_code == 404
 
 def test_delete_user_success(client):
-    response = client.delete('/api/user/1')
+    response = client.delete('/api/user/delete/1')
     assert response.status_code == 200
 
 def test_delete_user_not_found(client):
-    response = client.delete('/api/user/999')
+    response = client.delete('/api/user/delete/999')
     assert response.status_code == 404

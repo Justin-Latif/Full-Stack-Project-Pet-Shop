@@ -30,6 +30,6 @@ def update_user(user_id):
 def delete_user(user_id):
     success = UserService.delete_user_account(user_id)
     if not success:
-        return jsonify({"error": "User not found"}), 200
+        return jsonify({"error": "User not found"}), 400
 
-    return jsonify({"message": "User deleted succesfully"}), 400
+    return jsonify({"message": "User deleted succesfully"}), 200
