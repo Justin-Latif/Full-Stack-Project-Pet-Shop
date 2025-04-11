@@ -2,7 +2,7 @@ import os
 
 class Config:
     """Config class"""
-    
+
     def __init__(self):
         pass
 
