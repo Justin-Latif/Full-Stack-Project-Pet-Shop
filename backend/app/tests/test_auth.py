@@ -3,7 +3,7 @@ import json
 def test_login_success(client):
     """Test successful login"""
     response = client.post(
-        '/api/login',
+        '/api/auth/login',
         data=json.dumps({
             'username': 'admin',
             'password': 'admin123'
@@ -22,7 +22,7 @@ def test_login_missing_credentials(client):
         data=json.dumps({}),
         content_type='application/json'
     )
-    assert response.status_code == 404
+    assert response.status_code == 400
 
 def test_login_invalid_credentials(client):
     """Test login with invalid credentials"""
@@ -34,5 +34,5 @@ def test_login_invalid_credentials(client):
         }),
         content_type='application/json'
     )
-    assert response.status_code == 404
+    assert response.status_code == 401
     
