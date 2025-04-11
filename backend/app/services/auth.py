@@ -1,4 +1,8 @@
+"""AuthService class"""
 class AuthService:
+    def __init__(self):
+        pass
+
     # Mock user database
     MOCK_USERS = {
         "admin": {"password": "admin123", "user_id": 1},
@@ -19,3 +23,4 @@ class AuthService:
             "user_id": user['user_id'],
             "message": "Login successful (stub)"
         }, 200
+    
