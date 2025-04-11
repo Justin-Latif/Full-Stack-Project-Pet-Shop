@@ -18,7 +18,7 @@ def test_login_success(client):
 def test_login_missing_credentials(client):
     """Test login with missing credentials"""
     response = client.post(
-        '/api/login',
+        '/api/auth/login',
         data=json.dumps({}),
         content_type='application/json'
     )
@@ -27,7 +27,7 @@ def test_login_missing_credentials(client):
 def test_login_invalid_credentials(client):
     """Test login with invalid credentials"""
     response = client.post(
-        '/api/login',
+        '/api/auth/login',
         data=json.dumps({
             'username': 'admin',
             'password': 'wrongpassword'
