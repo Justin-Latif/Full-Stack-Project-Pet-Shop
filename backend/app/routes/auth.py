@@ -43,6 +43,6 @@ def login_user():
 
     if not username or not password:
         return jsonify({'error': 'Username and password are required'}), 400
-    
+
     response, status_code = AuthService.login(username, password)
     return jsonify(response), status_code
