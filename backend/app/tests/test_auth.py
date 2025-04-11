@@ -35,4 +35,3 @@ def test_login_invalid_credentials(client):
         content_type='application/json'
     )
     assert response.status_code == 401
-    
