@@ -1,10 +1,3 @@
-
-import pytest
-from flask import Flask, json
-from app.routes.adoption import adoption_bp
-from app.routes.admin import admin_bp
-from app.services.adoption import AdoptionService
-
 # -------------------------
 # Adoption Route Test Cases
 # -------------------------
