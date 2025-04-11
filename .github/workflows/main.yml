@@ -47,4 +47,5 @@ jobs:
       # Run pytest on your pulled codebase
       - name: Test with pytest
         run: |
-          pytest
+          cd backend
+          PYTHONPATH=. pytest
