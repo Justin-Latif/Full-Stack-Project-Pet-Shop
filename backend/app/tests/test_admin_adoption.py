@@ -5,14 +5,6 @@ from app.routes.adoption import adoption_bp
 from app.routes.admin import admin_bp
 from app.services.adoption import AdoptionService
 
-@pytest.fixture
-def client():
-    app = Flask(__name__)
-    app.register_blueprint(adoption_bp)
-    app.register_blueprint(admin_bp)
-    with app.test_client() as client:
-        yield client
-
 # -------------------------
 # Adoption Route Test Cases
 # -------------------------
