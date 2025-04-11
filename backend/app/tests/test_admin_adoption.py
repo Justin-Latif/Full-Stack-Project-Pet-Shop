@@ -41,11 +41,11 @@ def test_update_application_status_success(client):
 def test_update_application_status_invalid_status(client):
     app_id = 1
     response = client.put(f'/api/admin/application/{app_id}', json={'status': 'maybe'})
-    assert response.status_code == 200
+    assert response.status_code == 404
     assert 'error' in response.get_json()
 
 def test_update_application_status_nonexistent_app(client):
     app_id = 999
     response = client.put(f'/api/admin/application/{app_id}', json={'status': 'approved'})
-    assert response.status_code == 200
+    assert response.status_code == 404
     assert 'error' in response.get_json()
