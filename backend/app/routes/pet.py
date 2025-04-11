@@ -1,7 +1,7 @@
 from flask import Blueprint, request, jsonify
 from app.services.pet import PetService
 
-pet_bp = Blueprint('pet_bp', __name__, url_prefix='/pets')
+pet_bp = Blueprint('pet_bp', __name__)
 
 
 @pet_bp.route('/search', methods=['GET'])
