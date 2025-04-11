@@ -15,4 +15,3 @@ def login_user():
     auth_service = AuthService()  # Create an instance
     response, status_code = auth_service.login(username, password)  # Call on instance
     return jsonify(response), status_code
-    
