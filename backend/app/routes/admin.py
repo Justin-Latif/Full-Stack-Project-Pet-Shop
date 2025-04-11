@@ -10,4 +10,4 @@ def update_application_status(app_id):
     new_status = data.get('status')  # should be either 'approved' or 'rejected'
     AdminService.update_application_status(app_id, new_status)
 
-    return {'message': 'Application status updated'}, 200
+    return jsonify({'message': 'Application status updated'}), 200
