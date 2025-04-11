@@ -1,4 +1,4 @@
-from flask import Blueprint, request
+from flask import Blueprint, request, jsonify
 from app.services.adoption import AdoptionService
 
 adoption_bp = Blueprint('adoption', __name__)
@@ -14,6 +14,10 @@ def get_all_applications():
 def submit_application():
     data = request.get_json()
     result = AdoptionService.submit_application(data)
+
+    if not result:
+        return jsonify({"error": "Application could not be submitted"})
+
     return {'message': 'Application submitted'}, 201
 
 # Check Application Status

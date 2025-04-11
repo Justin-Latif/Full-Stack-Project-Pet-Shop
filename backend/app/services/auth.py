@@ -11,7 +11,6 @@ class AuthService:
         "user": {"password": "password", "user_id": 2}
     }
 
-    @staticmethod
     def login(username, password):
         # Check if user exists in mock data
         user = AuthService.MOCK_USERS.get(username)
