@@ -1,3 +1,5 @@
+import json
+
 def test_get_pet(client):
     response = client.get('/api/pet/1')
     assert response.status_code == 200
