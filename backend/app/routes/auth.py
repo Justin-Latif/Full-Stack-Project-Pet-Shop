@@ -3,7 +3,7 @@ from app.services.auth import AuthService
 
 auth_bp = Blueprint('auth', __name__)
 
-@auth_bp.route('/api/login', methods=['POST'])
+@auth_bp.route('/login', methods=['POST'])
 def login_user():
     """
     User login stub
