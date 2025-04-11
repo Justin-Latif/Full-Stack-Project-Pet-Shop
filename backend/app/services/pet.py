@@ -1,11 +1,14 @@
 class PetService:
+    """PetService class"""
 
     @staticmethod
     def search_pets(breed, location):
         # Stubbed filter logic
         return [
-            {"id": 1, "name": "Buddy", "breed": breed or "Labrador", "location": location or "CT", "status": "Available"},
-            {"id": 2, "name": "Shadow", "breed": breed or "Labrador", "location": location or "CT", "status": "Available"}
+            {"id": 1, "name": "Buddy", "breed": breed or "Labrador",
+             "location": location or "CT", "status": "Available"},
+            {"id": 2, "name": "Shadow", "breed": breed or "Labrador",
+             "location": location or "CT", "status": "Available"}
         ]
 
     @staticmethod
