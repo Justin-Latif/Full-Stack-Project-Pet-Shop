@@ -1,3 +1,6 @@
+from app import db
+from app.models.user import Pet
+
 class PetService:
     """PetService class"""
 
