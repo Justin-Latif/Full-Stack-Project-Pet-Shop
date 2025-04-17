@@ -28,4 +28,7 @@ def create_app():
     app.register_blueprint(user_bp, url_prefix='/api/user')
     app.register_blueprint(pet_bp, url_prefix='/api/pet')
 
+    with app.app_context():
+        db.create_all()  # \u2705 This line is now safe
+
     return app
