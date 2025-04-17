@@ -1,5 +1,5 @@
 from app import db
-from app.models.user import Pet
+from app.models.pet import Pet
 
 class PetService:
     """PetService class"""
