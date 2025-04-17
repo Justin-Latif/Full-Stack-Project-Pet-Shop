@@ -1,6 +1,10 @@
 import os
 from flask import Flask
-# from dotenv import load_dotenv
+from flask_sqlalchemy import SQLAlchemy
+from app.config import config
+
+
+db = SQLAlchemy()
 
 # from app.extensions import db
 from app.routes.auth import auth_bp
@@ -15,6 +19,8 @@ def create_app():
     # load_dotenv()
     # app.config['SECRET_KEY'] = os.getenv('SECRET_KEY')
     # add sqlite connection here for milestone 6:
+    app.config.from_object(config)
+    db.init_app(app)
 
     app.register_blueprint(auth_bp, url_prefix='/api/auth')
     app.register_blueprint(admin_bp, url_prefix='/api/admin')
