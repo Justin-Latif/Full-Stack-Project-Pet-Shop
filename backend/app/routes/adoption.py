@@ -68,9 +68,21 @@ def submit_application():
         schema:
           type: object
           properties:
-            message:
+            id:
+              type: integer
+              example: 3
+            user_id:
+              type: integer
+              example: 101
+            pet_id:
+              type: integer
+              example: 202
+            status:
               type: string
-              example: "Application submitted"
+              example: "pending"
+            notes:
+              type: string
+              example: "First-time adopter"
       400:
         description: Submission failed due to invalid input or backend error
         schema:
@@ -86,7 +98,7 @@ def submit_application():
     if not result:
         return jsonify({"error": "Application could not be submitted"})
 
-    return {'message': 'Application submitted'}, 201
+    return result, 201
 
 # Check Application Status
 @adoption_bp.route('/status/<int:user_id>', methods=['GET'])
@@ -104,16 +116,13 @@ def check_application_status(user_id):
         description: The user ID associated with the application
     responses:
       200:
-        description: Application status retrieved successfully
+        description: Application status
         schema:
           type: object
           properties:
-            user_id:
-              type: integer
-              example: 3
             status:
               type: string
-              example: "approved"
+              example: "pending"
       404:
         description: No application found for the given user
         schema:
