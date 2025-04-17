@@ -1,5 +1,5 @@
 from app import db
-from app.models.user import Application
+from app.models.application import Application
 
 class AdoptionService:
     """AdoptionService class"""
