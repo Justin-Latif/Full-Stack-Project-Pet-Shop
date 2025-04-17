@@ -1,3 +1,7 @@
+from app import db
+from app.models.user import User
+
+
 class UserService:
     """UserService class"""
 
@@ -13,7 +17,7 @@ class UserService:
 
     @staticmethod
     def get_user_profile(user_id):
-        user = UserService.mock_users.get(user_id)
+        user = User.query.get(user_id)
         if not user:
             return None
         return {
