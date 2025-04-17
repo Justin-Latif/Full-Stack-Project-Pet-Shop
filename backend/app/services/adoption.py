@@ -1,3 +1,6 @@
+from app import db
+from app.models.application import Application
+
 class AdoptionService:
     """AdoptionService class"""
 
