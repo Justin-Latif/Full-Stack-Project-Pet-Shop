@@ -1,28 +1,24 @@
 """AuthService class"""
+from app import db
+from user import User
+from werkzeug.security import check_password_hash
+
 class AuthService:
     """AuthService class"""
 
     def __init__(self):
         pass
 
-    # Mock user database
-    MOCK_USERS = {
-        "admin": {"password": "admin123", "user_id": 1},
-        "user": {"password": "password", "user_id": 2}
-    }
-
     def login(self, username, password):
+        # Query the database for the user
+        user = User.query.filter_by(username=username).first()
 
-        # Check if user exists in mock data
-        user = AuthService.MOCK_USERS.get(username)
-
-        if not user or user['password'] != password:
+        if not user or not check_password_hash(user.password_hash, password):
             return {"error": "Invalid username or password"}, 401
 
-        # Return mock success response
+        # Return success response with actual user data
         return {
-            "token": f"mock-token-{username}",
-            "user_id": user['user_id'],
-            "message": "Login successful (stub)"
+            "token": f"auth-token-{user.id}",
+            "user_id": user.id,
+            "message": "Login successful"
         }, 200
-    
