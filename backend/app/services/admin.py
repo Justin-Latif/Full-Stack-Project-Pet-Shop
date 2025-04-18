@@ -13,7 +13,7 @@ class AdminService:
 
         # Connect to database
         conn = get_db_connection()
-        conn.row_factory = sqlite3.Row  # So we can access columns by name
+        conn.row_factory = sqlite3.Row
         cursor = conn.cursor()
 
         # Step 1: Check if application exists
