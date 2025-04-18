@@ -1,21 +1,81 @@
-import os
-from flask import Flask
-# from dotenv import load_dotenv
+# app/__init__.py
 
-# from app.extensions import db
+import os
+import sqlite3
+from flask import Flask
+from app.config import Config
+
 from app.routes.auth import auth_bp
 from app.routes.admin import admin_bp
 from app.routes.adoption import adoption_bp
 from app.routes.user import user_bp
 from app.routes.pet import pet_bp
+from app.sample_data import create_sample_data
+
+DB_PATH = os.path.join(os.path.dirname(__file__), 'data', 'database.db')
 
 def create_app():
     app = Flask(__name__)
+    app.config.from_object(Config)
 
-    # load_dotenv()
-    # app.config['SECRET_KEY'] = os.getenv('SECRET_KEY')
-    # add sqlite connection here for milestone 6:
+    # Create all tables if they don't exist
+    with app.app_context():
+        os.makedirs(os.path.dirname(DB_PATH), exist_ok=True)
+        conn = sqlite3.connect(DB_PATH)
+        cursor = conn.cursor()
 
+        # Create users table
+        cursor.execute('''
+            CREATE TABLE IF NOT EXISTS users (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                username TEXT NOT NULL UNIQUE,
+                email TEXT NOT NULL UNIQUE,
+                password_hash TEXT,
+                first_name TEXT,
+                last_name TEXT,
+                phone TEXT,
+                address TEXT
+            )
+        ''')
+
+        # Create pets table
+        cursor.execute('''
+            CREATE TABLE IF NOT EXISTS pets (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                name TEXT NOT NULL,
+                type TEXT NOT NULL,
+                age INTEGER,
+                breed TEXT,
+                description TEXT,
+                adopted_by INTEGER,
+                FOREIGN KEY (adopted_by) REFERENCES users (id)
+            )
+        ''')
+
+        # Create applications table
+        cursor.execute('''
+            CREATE TABLE IF NOT EXISTS applications (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                user_id INTEGER,
+                pet_id INTEGER,
+                applicant_name TEXT,
+                applicant_email TEXT,
+                status TEXT,
+                application_date TEXT,
+                FOREIGN KEY (user_id) REFERENCES users (id),
+                FOREIGN KEY (pet_id) REFERENCES pets (id)
+            )
+        ''')
+
+        # Seed sample data if users table is empty
+        cursor.execute('SELECT COUNT(*) FROM users')
+        if cursor.fetchone()[0] == 0:
+            create_sample_data(conn)
+
+        conn.commit()
+        conn.close()
+
+    # Register blueprints
     app.register_blueprint(auth_bp, url_prefix='/api/auth')
     app.register_blueprint(admin_bp, url_prefix='/api/admin')
     app.register_blueprint(adoption_bp, url_prefix='/api/adoption')
