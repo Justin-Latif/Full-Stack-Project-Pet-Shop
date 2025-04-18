@@ -23,10 +23,10 @@ def create_app():
     db.init_app(app)
 
     with app.app_context():
-        db.create_all()
         from app.models.user import User
         if User.query.count() == 0:  # Only populate if no users exist
-            from sample_data import create_sample_data
+            db.create_all()
+            from app.sample_data import create_sample_data
             create_sample_data(app)
 
     app.register_blueprint(auth_bp, url_prefix='/api/auth')
