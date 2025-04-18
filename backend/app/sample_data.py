@@ -1,10 +1,10 @@
 # app/sample_data.py
 
-import sqlite3
-from werkzeug.security import generate_password_hash
 from datetime import datetime
+from werkzeug.security import generate_password_hash
 
 def create_sample_data(conn):
+    """Creates sample data"""
     cursor = conn.cursor()
 
     # --- Users ---
@@ -57,8 +57,16 @@ def create_sample_data(conn):
 
     # --- Pets ---
     pets = [
-        {'name': 'Buddy', 'type': 'Dog', 'age': 3, 'breed': 'Labrador', 'description': 'Friendly dog'},
-        {'name': 'Whiskers', 'type': 'Cat', 'age': 2, 'breed': 'Siamese', 'description': 'Quiet cat'}
+        {'name': 'Buddy', 'type': 
+         'Dog', 
+         'age': 3, 
+         'breed': 'Labrador', 
+         'description': 'Friendly dog'},
+        {'name': 'Whiskers', 
+         'type': 'Cat', 
+         'age': 2, 
+         'breed': 'Siamese', 
+         'description': 'Quiet cat'}
     ]
 
     pet_ids = []
