@@ -23,7 +23,6 @@ def create_sample_data(app):
                 'last_name': 'User',
                 'phone': '555-0101',
                 'address': '123 Admin St, Pet City',
-                'role': 'admin'
             },
             {
                 'username': 'john_doe',
@@ -33,7 +32,6 @@ def create_sample_data(app):
                 'last_name': 'Doe',
                 'phone': '555-0202',
                 'address': '456 Main St, Pet Town',
-                'role': 'user'
             },
             {
                 'username': 'jane_smith',
@@ -43,7 +41,6 @@ def create_sample_data(app):
                 'last_name': 'Smith',
                 'phone': '555-0303',
                 'address': '789 Oak Ave, Pet Village',
-                'role': 'user'
             }
         ]
 
