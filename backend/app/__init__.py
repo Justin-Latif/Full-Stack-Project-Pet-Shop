@@ -30,7 +30,7 @@ def create_app():
     app.register_blueprint(user_bp, url_prefix='/api/user')
     app.register_blueprint(pet_bp, url_prefix='/api/pet')
 
-    if User.count() == 0:  # Only populate if no users exist
+    if User.count == 0:  # Only populate if no users exist
         create_sample_data(app)
 
 
