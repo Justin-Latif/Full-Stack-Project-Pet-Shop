@@ -3,6 +3,7 @@ from datetime import datetime
 from app.db import get_db_connection  # assumes this exists and returns a conn with Row factory
 
 class AdoptionService:
+    """Adoption service class"""
 
     @staticmethod
     def get_all_applications():
@@ -52,7 +53,7 @@ class AdoptionService:
                 }
         except sqlite3.Error as e:
             conn.rollback()
-            raise RuntimeError(f"Database error: {e}")
+            raise RuntimeError(f'Database error: {e}') from e
         finally:
             conn.close()
 
