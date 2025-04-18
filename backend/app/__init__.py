@@ -13,7 +13,7 @@ from app.routes.adoption import adoption_bp
 from app.routes.user import user_bp
 from app.routes.pet import pet_bp
 from app.models.user import User
-from  sample_data import create_sample_data
+from app.sample_data import create_sample_data
 
 def create_app():
     app = Flask(__name__)
