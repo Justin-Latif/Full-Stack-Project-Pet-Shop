@@ -1,7 +1,7 @@
 """AuthService class with SQLite3"""
 import sqlite3
 from werkzeug.security import check_password_hash
-from app.db import get_db_connection  # You'll need to define db_path in your app configuration
+from app.db import get_db_connection
 
 class AuthService:
     """AuthService class using SQLite3"""
