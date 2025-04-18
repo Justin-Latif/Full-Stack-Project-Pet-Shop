@@ -1,102 +1,111 @@
+# app/sample_data.py
+
+import sqlite3
 from werkzeug.security import generate_password_hash
 from datetime import datetime
 
-def create_sample_data(app):
-    with app.app_context():
-        # Import models inside the function to avoid circular imports
-        from app.models.user import User
-        from app.models.application import Application
-        from app.models.pet import Pet  # Assuming you have a Pet model
-        from app import db
+def create_sample_data(conn):
+    cursor = conn.cursor()
 
-        # Clear existing data and create tables
-        db.drop_all()
-        db.create_all()
+    # --- Users ---
+    users = [
+        {
+            'username': 'admin',
+            'email': 'admin@petadopt.com',
+            'password': 'Admin@123',
+            'first_name': 'Admin',
+            'last_name': 'User',
+            'phone': '555-0101',
+            'address': '123 Admin St, Pet City'
+        },
+        {
+            'username': 'john_doe',
+            'email': 'john@example.com',
+            'password': 'John@123',
+            'first_name': 'John',
+            'last_name': 'Doe',
+            'phone': '555-0202',
+            'address': '456 Main St, Pet Town'
+        },
+        {
+            'username': 'jane_smith',
+            'email': 'jane@example.com',
+            'password': 'Jane@123',
+            'first_name': 'Jane',
+            'last_name': 'Smith',
+            'phone': '555-0303',
+            'address': '789 Oak Ave, Pet Village'
+        }
+    ]
 
-        # Sample Users
-        users = [
-            {
-                'username': 'admin',
-                'email': 'admin@petadopt.com',
-                'password': 'Admin@123',
-                'first_name': 'Admin',
-                'last_name': 'User',
-                'phone': '555-0101',
-                'address': '123 Admin St, Pet City'
-                },
-            {
-                'username': 'john_doe',
-                'email': 'john@example.com',
-                'password': 'John@123',
-                'first_name': 'John',
-                'last_name': 'Doe',
-                'phone': '555-0202',
-                'address': '456 Main St, Pet Town'
-            },
-            {
-                'username': 'jane_smith',
-                'email': 'jane@example.com',
-                'password': 'Jane@123',
-                'first_name': 'Jane',
-                'last_name': 'Smith',
-                'phone': '555-0303',
-                'address': '789 Oak Ave, Pet Village'
-            }
-        ]
+    user_ids = []
+    for user in users:
+        hashed_pw = generate_password_hash(user['password'])
+        cursor.execute('''
+            INSERT INTO users (username, email, password_hash, first_name, last_name, phone, address)
+            VALUES (?, ?, ?, ?, ?, ?, ?)
+        ''', (
+            user['username'],
+            user['email'],
+            hashed_pw,
+            user['first_name'],
+            user['last_name'],
+            user['phone'],
+            user['address']
+        ))
+        user_ids.append(cursor.lastrowid)
 
-        # Add users to database and collect their IDs
-        user_objects = []
-        for user_data in users:
-            user = User(
-                username=user_data['username'],
-                email=user_data['email'],
-                first_name=user_data['first_name'],
-                last_name=user_data['last_name'],
-                phone=user_data['phone'],
-                address=user_data['address'],
-            )
-            user.password_hash = generate_password_hash(user_data['password'])
-            db.session.add(user)
-            user_objects.append(user)
-        
-        db.session.flush()  # Get the user IDs before commit
+    # --- Pets ---
+    pets = [
+        {'name': 'Buddy', 'type': 'Dog', 'age': 3, 'breed': 'Labrador', 'description': 'Friendly dog'},
+        {'name': 'Whiskers', 'type': 'Cat', 'age': 2, 'breed': 'Siamese', 'description': 'Quiet cat'}
+    ]
 
-        # Sample Pets (if you don't have pets, we'll use placeholder IDs)
-        pets = [
-            {'id': 1, 'name': 'Buddy', 'type': 'Dog'},
-            {'id': 2, 'name': 'Whiskers', 'type': 'Cat'}
-        ]
+    pet_ids = []
+    for pet in pets:
+        cursor.execute('''
+            INSERT INTO pets (name, type, age, breed, description)
+            VALUES (?, ?, ?, ?, ?)
+        ''', (
+            pet['name'],
+            pet['type'],
+            pet['age'],
+            pet['breed'],
+            pet['description']
+        ))
+        pet_ids.append(cursor.lastrowid)
 
-        # Sample Applications
-        applications = [
-            {
-                'user_id': user_objects[1].id,  # john_doe
-                'pet_id': 1,
-                'applicant_name': 'John Doe',
-                'applicant_email': 'john@example.com',
-                'status': 'pending',
-                'application_date': datetime.now()
-            },
-            {
-                'user_id': user_objects[2].id,  # jane_smith
-                'pet_id': 2,
-                'applicant_name': 'Jane Smith',
-                'applicant_email': 'jane@example.com',
-                'status': 'pending',
-                'application_date': datetime.now()
-            }
-        ]
+    # --- Applications ---
+    applications = [
+        {
+            'user_id': user_ids[1],  # john_doe
+            'pet_id': pet_ids[0],    # Buddy
+            'applicant_name': 'John Doe',
+            'applicant_email': 'john@example.com',
+            'status': 'pending',
+            'application_date': datetime.now().isoformat()
+        },
+        {
+            'user_id': user_ids[2],  # jane_smith
+            'pet_id': pet_ids[1],    # Whiskers
+            'applicant_name': 'Jane Smith',
+            'applicant_email': 'jane@example.com',
+            'status': 'pending',
+            'application_date': datetime.now().isoformat()
+        }
+    ]
 
-        # Add applications to database
-        for app_data in applications:
-            application = Application(
-                user_id=app_data['user_id'],
-                pet_id=app_data['pet_id'],
-                applicant_name=app_data['applicant_name'],
-                applicant_email=app_data['applicant_email'],
-                status=app_data['status'],
-                application_date=app_data['application_date']
-            )
-            db.session.add(application)
+    for app in applications:
+        cursor.execute('''
+            INSERT INTO applications (user_id, pet_id, applicant_name, applicant_email, status, application_date)
+            VALUES (?, ?, ?, ?, ?, ?)
+        ''', (
+            app['user_id'],
+            app['pet_id'],
+            app['applicant_name'],
+            app['applicant_email'],
+            app['status'],
+            app['application_date']
+        ))
 
-        db.session.commit()
+    conn.commit()
