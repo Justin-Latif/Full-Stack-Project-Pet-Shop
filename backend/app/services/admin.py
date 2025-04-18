@@ -1,6 +1,6 @@
 import sqlite3
+from app.db import get_db_connection
 
-DB_PATH = "../data/database.db"
 
 class AdminService:
     """AdminService class using sqlite3"""
@@ -12,7 +12,7 @@ class AdminService:
             return {"error": "Invalid status value. Must be 'approved' or 'rejected'."}
 
         # Connect to database
-        conn = sqlite3.connect(DB_PATH)
+        conn = get_db_connection()
         conn.row_factory = sqlite3.Row  # So we can access columns by name
         cursor = conn.cursor()
 
