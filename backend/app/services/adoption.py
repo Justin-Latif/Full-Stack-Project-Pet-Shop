@@ -1,47 +1,76 @@
-class AdoptionService:
-    """AdoptionService class"""
+import sqlite3
+from datetime import datetime
+from app.db import get_db_connection  # assumes this exists and returns a conn with Row factory
 
-    # Simulated in-memory storage for applications
-    next_id = 3
-    applications = [
-        {
-            'id': 1,
-            'user_id': 101,
-            'pet_id': 201,
-            'status': 'pending',
-            'notes': 'Loves dogs, has fenced yard.'
-        },
-        {
-            'id': 2,
-            'user_id': 102,
-            'pet_id': 202,
-            'status': 'pending',
-            'notes': 'First-time adopter, apartment living.'
-        }
-    ]
+class AdoptionService:
+    """Adoption service class"""
 
     @staticmethod
     def get_all_applications():
-        return AdoptionService.applications
+        conn = get_db_connection()
+        cursor = conn.execute('SELECT * FROM applications')
+        applications = cursor.fetchall()
+        conn.close()
+
+        return [{
+            'id': app['id'],
+            'user_id': app['user_id'],
+            'pet_id': app['pet_id'],
+            'applicant_name': app['applicant_name'],
+            'applicant_email': app['applicant_email'],
+            'application_date': app['application_date'],
+            'status': app['status']
+        } for app in applications]
 
     @staticmethod
     def submit_application(data):
-        # Simulate assigning a unique application ID
-        application = {
-            'id': AdoptionService.next_id,
-            'user_id': data.get('user_id'),
-            'pet_id': data.get('pet_id'),
-            'notes': data.get('notes', ''),
-            'status': 'pending'
-        }
-        AdoptionService.applications.append(application)
-        AdoptionService.next_id += 1
-        return application
+        try:
+            conn = get_db_connection()
+            cursor = conn.cursor()
+
+            now = datetime.now()
+
+            cursor.execute('''
+                INSERT INTO applications (user_id, pet_id, applicant_name, applicant_email, status, application_date)
+                VALUES (?, ?, ?, ?, ?, ?)
+            ''', (
+                data.get('user_id'),
+                data.get('pet_id'),
+                data.get('applicant_name'),
+                data.get('applicant_email'),
+                'pending',
+                now
+            ))
+
+            app_id = cursor.lastrowid
+            conn.commit()
+
+            return {
+                'message': 'Application submitted',
+                'id': app_id,
+                'user_id': data.get('user_id'),
+                'pet_id': data.get('pet_id'),
+                    'applicant_name': data.get('applicant_name'),
+                }
+        except sqlite3.Error as e:
+            conn.rollback()
+            raise RuntimeError(f'Database error: {e}') from e
+        finally:
+            conn.close()
 
     @staticmethod
     def get_application_status_by_user(user_id):
-        # Find the latest application by this user
-        for app in reversed(AdoptionService.applications):
-            if app['user_id'] == user_id:
-                return app['status']
+        conn = get_db_connection()
+        conn.row_factory = sqlite3.Row
+        cursor = conn.cursor()
+        cursor.execute("""
+            SELECT status FROM applications
+            WHERE user_id = ?
+            ORDER BY application_date DESC
+            LIMIT 1
+        """, (user_id,))
+        row = cursor.fetchone()
+        conn.close()
+        if row:
+            return row["status"]
         return None

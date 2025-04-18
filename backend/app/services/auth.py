@@ -1,28 +1,29 @@
-"""AuthService class"""
+"""AuthService class with SQLite3"""
+from werkzeug.security import check_password_hash
+from app.db import get_db_connection
+
 class AuthService:
-    """AuthService class"""
+    """AuthService class using SQLite3"""
 
     def __init__(self):
         pass
 
-    # Mock user database
-    MOCK_USERS = {
-        "admin": {"password": "admin123", "user_id": 1},
-        "user": {"password": "password", "user_id": 2}
-    }
-
     def login(self, username, password):
-
-        # Check if user exists in mock data
-        user = AuthService.MOCK_USERS.get(username)
-
-        if not user or user['password'] != password:
+        conn = get_db_connection()
+        cursor = conn.cursor()
+        # Query the database for the user
+        cursor.execute("""
+            SELECT id, username, password_hash 
+            FROM users
+            WHERE username = ?
+        """, (username,))
+        user = cursor.fetchone()
+        conn.close()
+        if not user or not check_password_hash(user['password_hash'], password):
             return {"error": "Invalid username or password"}, 401
-
-        # Return mock success response
+        # Return success response with actual user data
         return {
-            "token": f"mock-token-{username}",
-            "user_id": user['user_id'],
-            "message": "Login successful (stub)"
+            "token": f"auth-token-{user['id']}",
+            "user_id": user['id'],
+            "message": "Login successful"
         }, 200
-    
