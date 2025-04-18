@@ -14,18 +14,6 @@ https://www.figma.com/proto/xBWzYtktJLqX2BXzHazgXw/Wireframe-Prototype?node-id=0
 
 # Backend Setup
 
-1. Initialize DB:  
-   `python backend/db_init.py`
-
-2. Run locally:  
-   `cd backend`
-   `pip install -r requirements.txt`
-   `flask run`
-
-3. Run in Docker:  
-   `docker build -t team22 .`
-   `docker run -p 5000:5000 team22`
-
-4. Test:  
-   `cd backend`
-   `pytest`
+1. cd backend
+2. docker build -t team22 .
+3. docker run -d -p 5000:5000 team22
