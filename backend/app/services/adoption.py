@@ -46,6 +46,7 @@ class AdoptionService:
             conn.commit()
 
             return {
+                'message': 'Application submitted',
                 'id': app_id,
                 'user_id': data.get('user_id'),
                 'pet_id': data.get('pet_id'),
@@ -59,7 +60,7 @@ class AdoptionService:
 
     @staticmethod
     def get_application_status_by_user(user_id):
-        conn = sqlite3.connect(get_db_connection())
+        conn = get_db_connection()
         conn.row_factory = sqlite3.Row
         cursor = conn.cursor()
         cursor.execute("""

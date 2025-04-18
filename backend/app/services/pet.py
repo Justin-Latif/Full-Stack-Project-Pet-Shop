@@ -6,23 +6,17 @@ class PetService:
     """PetService class using sqlite3"""
 
     @staticmethod
-    def search_pets(breed=None, location=None):
+    def search_pets(breed=None):
         conn = get_db_connection()
         conn.row_factory = sqlite3.Row
         cursor = conn.cursor()
 
-        # You don't have a 'location' field in your Pet model, so this will be skipped unless added
-        query = "SELECT id, name, breed, age, species, is_adopted FROM pets WHERE 1=1"
+        query = "SELECT id, name, breed, age, type, is_adopted FROM pets WHERE 1=1"
         params = []
 
         if breed:
             query += " AND breed = ?"
             params.append(breed)
-
-        # Optional: if you want to use location, you'll need to add that field to your schema
-        if location:
-            query += " AND location = ?"
-            params.append(location)
 
         cursor.execute(query, params)
         rows = cursor.fetchall()
@@ -33,7 +27,7 @@ class PetService:
                 "name": row["name"],
                 "breed": row["breed"],
                 "age": row["age"],
-                "species": row["species"],
+                "type": row["type"],
                 "status": "Adopted" if row["is_adopted"] else "Available"
             }
             for row in rows
@@ -48,11 +42,11 @@ class PetService:
         cursor = conn.cursor()
 
         cursor.execute("""
-            INSERT INTO pets (name, species, breed, age, is_adopted)
+            INSERT INTO pets (name, type, breed, age, is_adopted)
             VALUES (?, ?, ?, ?, ?)
         """, (
             data.get("name"),
-            data.get("species"),
+            data.get("type"),
             data.get("breed"),
             data.get("age"),
             False  # Default to not adopted
@@ -67,7 +61,7 @@ class PetService:
             "pet": {
                 "id": pet_id,
                 "name": data.get("name"),
-                "species": data.get("species"),
+                "type": data.get("type"),
                 "breed": data.get("breed"),
                 "age": data.get("age"),
                 "status": "Available"
@@ -82,7 +76,7 @@ class PetService:
         fields = []
         values = []
 
-        for key in ["name", "species", "breed", "age", "is_adopted", "adoption_date"]:
+        for key in ["name", "type", "breed", "age", "is_adopted", "adoption_date"]:
             if key in data:
                 fields.append(f"{key} = ?")
                 values.append(data[key])
@@ -116,7 +110,7 @@ class PetService:
         return {
             "id": row["id"],
             "name": row["name"],
-            "species": row["species"],
+            "type": row["type"],
             "breed": row["breed"],
             "age": row["age"],
             "status": "Adopted" if row["is_adopted"] else "Available",

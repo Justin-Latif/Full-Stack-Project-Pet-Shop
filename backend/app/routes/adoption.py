@@ -98,7 +98,7 @@ def submit_application():
     if not result:
         return jsonify({"error": "Application could not be submitted"})
 
-    return result, 201
+    return jsonify(result), 201
 
 # Check Application Status
 @adoption_bp.route('/status/<int:user_id>', methods=['GET'])
