@@ -45,7 +45,7 @@ class PetService:
 
     @staticmethod
     def add_pet(data):
-        conn = sqlite3.connect(DB_PATH)
+        conn = get_db_connection()
         cursor = conn.cursor()
 
         cursor.execute("""
@@ -77,7 +77,7 @@ class PetService:
 
     @staticmethod
     def update_pet(pet_id, data):
-        conn = sqlite3.connect(DB_PATH)
+        conn = get_db_connection()
         cursor = conn.cursor()
 
         fields = []
@@ -103,7 +103,7 @@ class PetService:
 
     @staticmethod
     def get_pet_by_id(pet_id):
-        conn = sqlite3.connect(DB_PATH)
+        conn = get_db_connection()
         conn.row_factory = sqlite3.Row
         cursor = conn.cursor()
 
