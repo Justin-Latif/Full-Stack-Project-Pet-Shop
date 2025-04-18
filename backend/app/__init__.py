@@ -47,8 +47,10 @@ def create_app():
                 age INTEGER,
                 breed TEXT,
                 description TEXT,
-                adopted_by INTEGER,
-                FOREIGN KEY (adopted_by) REFERENCES users (id)
+                is_adopted BOOLEAN DEFAULT 0,
+                adoption_date TEXT,
+                owner_id INTEGER,
+                FOREIGN KEY (owner_id) REFERENCES users (id)
             )
         ''')
 
