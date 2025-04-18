@@ -1,14 +1,14 @@
 import sqlite3
 from datetime import datetime
+from app.db import get_db_connection
 
-DB_PATH = "../data/database.db"
 
 class PetService:
     """PetService class using sqlite3"""
 
     @staticmethod
     def search_pets(breed=None, location=None):
-        conn = sqlite3.connect(DB_PATH)
+        conn = get_db_connection()
         conn.row_factory = sqlite3.Row
         cursor = conn.cursor()
 
