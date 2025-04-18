@@ -45,7 +45,8 @@ def test_update_application_status_success(client):
 
     # Optional: follow-up check that it was really updated
     verify = client.get('/api/adoption/applications')
-    updated_app = next((app for app in verify.get_json()['applications'] if app['id'] == app_id), None)
+    updated_app = next((app for app in verify.get_json()['applications'] 
+                        if app['id'] == app_id), None)
     assert updated_app is not None
     assert updated_app['status'] == 'approved'
 

@@ -1,7 +1,7 @@
 from app.db import get_db_connection
 
 class UserService:
-
+    """UserService class"""
     @staticmethod
     def get_user_profile(user_id):
         conn = get_db_connection()
