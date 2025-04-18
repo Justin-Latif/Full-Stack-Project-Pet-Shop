@@ -57,12 +57,12 @@ def create_sample_data(conn):
 
     # --- Pets ---
     pets = [
-        {'name': 'Buddy', 'type': 
+        {'name': 'Buddy', 'type':
          'Dog', 
          'age': 3, 
          'breed': 'Labrador', 
          'description': 'Friendly dog'},
-        {'name': 'Whiskers', 
+        {'name': 'Whiskers',
          'type': 'Cat', 
          'age': 2, 
          'breed': 'Siamese', 
