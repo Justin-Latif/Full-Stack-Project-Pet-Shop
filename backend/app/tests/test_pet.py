@@ -7,13 +7,13 @@ def test_get_pet(client):
     data = response.get_json()
     assert data["id"] == 1
     assert data["name"] == "Buddy"
-    assert "species" in data or "type" in data  # depending on your actual key
+    assert "type" in data or "type" in data  # depending on your actual key
 
 def test_add_pet(client):
     """Test adding a new pet"""
     payload = {
         "name": "Mittens",
-        "species": "Cat",
+        "type": "Cat",
         "breed": "Tabby",
         "age": 2
     }
@@ -28,12 +28,12 @@ def test_add_pet(client):
     assert data["pet"]["name"] == payload["name"]
     assert data["pet"]["breed"] == payload["breed"]
     assert data["pet"]["age"] == payload["age"]
-    assert data["pet"]["species"] == payload["species"]
+    assert data["pet"]["type"] == payload["type"]
     assert data["pet"]["status"] == "Available"
 
 def test_update_pet(client):
     """Test updating an existing pet"""
-    payload = {"name": "Leo", "species": "Dog"}
+    payload = {"name": "Leo", "type": "Dog"}
     response = client.put('/api/pet/1', data=json.dumps(payload), content_type='application/json')
     assert response.status_code == 200
     data = response.get_json()
