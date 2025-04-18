@@ -72,5 +72,4 @@ class AdoptionService:
         conn.close()
         if row:
             return row["status"]
-        else:
-            return None
+        return None
