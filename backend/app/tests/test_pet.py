@@ -1,4 +1,5 @@
 import json
+import sqlite3
 
 def test_get_pet(client):
     """Test retrieving a pet by ID (should exist from seed data)"""
@@ -61,7 +62,6 @@ def test_add_pet_and_check_db(client):
     }
     res = client.post('/api/pet/', json=pet_data)
     assert res.status_code == 201
-    import sqlite3
     conn = sqlite3.connect("adoption.db")
     cursor = conn.cursor()
     cursor.execute("SELECT * FROM pets WHERE name = ?", (pet_data["name"],))
@@ -76,7 +76,6 @@ def test_submit_application_and_check_db(client):
     }
     res = client.post('/api/adoption/application', json=application_data)
     assert res.status_code == 201
-    import sqlite3
     conn = sqlite3.connect("adoption.db")
     cursor = conn.cursor()
     cursor.execute("SELECT * FROM applications WHERE user_id=? AND pet_id=?", (1, 1))
