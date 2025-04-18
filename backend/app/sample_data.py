@@ -22,9 +22,8 @@ def create_sample_data(app):
                 'first_name': 'Admin',
                 'last_name': 'User',
                 'phone': '555-0101',
-                'address': '123 Admin St, Pet City',
-                'role': 'admin'
-            },
+                'address': '123 Admin St, Pet City'
+                },
             {
                 'username': 'john_doe',
                 'email': 'john@example.com',
@@ -32,8 +31,7 @@ def create_sample_data(app):
                 'first_name': 'John',
                 'last_name': 'Doe',
                 'phone': '555-0202',
-                'address': '456 Main St, Pet Town',
-                'role': 'user'
+                'address': '456 Main St, Pet Town'
             },
             {
                 'username': 'jane_smith',
@@ -42,8 +40,7 @@ def create_sample_data(app):
                 'first_name': 'Jane',
                 'last_name': 'Smith',
                 'phone': '555-0303',
-                'address': '789 Oak Ave, Pet Village',
-                'role': 'user'
+                'address': '789 Oak Ave, Pet Village'
             }
         ]
 
@@ -57,7 +54,6 @@ def create_sample_data(app):
                 last_name=user_data['last_name'],
                 phone=user_data['phone'],
                 address=user_data['address'],
-                role=user_data.get('role', 'user')
             )
             user.password_hash = generate_password_hash(user_data['password'])
             db.session.add(user)
@@ -79,8 +75,7 @@ def create_sample_data(app):
                 'applicant_name': 'John Doe',
                 'applicant_email': 'john@example.com',
                 'status': 'pending',
-                'notes': 'Loves dogs, has fenced yard.',
-                'application_date': datetime.datetime()
+                'application_date': datetime.now()
             },
             {
                 'user_id': user_objects[2].id,  # jane_smith
@@ -88,8 +83,7 @@ def create_sample_data(app):
                 'applicant_name': 'Jane Smith',
                 'applicant_email': 'jane@example.com',
                 'status': 'pending',
-                'notes': 'First-time adopter, apartment living.',
-                'application_date': datetime.datetime()
+                'application_date': datetime.now()
             }
         ]
 
@@ -101,7 +95,6 @@ def create_sample_data(app):
                 applicant_name=app_data['applicant_name'],
                 applicant_email=app_data['applicant_email'],
                 status=app_data['status'],
-                notes=app_data['notes'],
                 application_date=app_data['application_date']
             )
             db.session.add(application)

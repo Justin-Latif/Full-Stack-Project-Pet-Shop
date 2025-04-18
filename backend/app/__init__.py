@@ -28,7 +28,7 @@ def create_app():
         db.create_all()
         from app.models.user import User
         if User.query.count() == 0:  # Only populate if no users exist
-            from sample_data import create_sample_data
+            from app.sample_data import create_sample_data
             create_sample_data(app)
 
     app.register_blueprint(auth_bp, url_prefix='/api/auth')
@@ -36,9 +36,6 @@ def create_app():
     app.register_blueprint(adoption_bp, url_prefix='/api/adoption')
     app.register_blueprint(user_bp, url_prefix='/api/user')
     app.register_blueprint(pet_bp, url_prefix='/api/pet')
-
-    if User.count == 0:  # Only populate if no users exist
-        create_sample_data(app)
 
 
     return app
