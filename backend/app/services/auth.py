@@ -14,7 +14,7 @@ class AuthService:
         # Query the database for the user
         cursor.execute("""
             SELECT id, username, password_hash 
-            FROM user 
+            FROM users
             WHERE username = ?
         """, (username,))
         user = cursor.fetchone()

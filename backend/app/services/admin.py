@@ -41,5 +41,4 @@ class AdminService:
             "user_id": updated["user_id"],
             "pet_id": updated["pet_id"],
             "status": updated["status"],
-            "notes": updated["notes"]
         }
