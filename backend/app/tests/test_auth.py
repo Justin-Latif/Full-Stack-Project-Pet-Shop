@@ -13,7 +13,7 @@ def test_login_success(client):
     assert response.status_code == 200
     data = json.loads(response.data)
     assert 'token' in data
-    assert data['token'].startswith('mock-token-')
+    assert data['token'].startswith('auth-token-')
 
 
 def test_login_missing_credentials(client):
