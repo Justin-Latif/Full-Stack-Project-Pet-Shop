@@ -1,6 +1,6 @@
 """AuthService class"""
 from app import db
-from user import User
+from app.models.user import User
 from werkzeug.security import check_password_hash
 
 class AuthService:
