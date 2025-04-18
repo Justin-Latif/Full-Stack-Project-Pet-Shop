@@ -50,8 +50,7 @@ def search_pets():
                     example: "New Haven"
     """
     breed = request.args.get('breed')
-    location = request.args.get('location')
-    pets = PetService.search_pets(breed, location)
+    pets = PetService.search_pets(breed)
     return jsonify({"results": pets}), 200
 
 
