@@ -55,3 +55,21 @@ class AdoptionService:
             raise RuntimeError(f"Database error: {e}")
         finally:
             conn.close()
+
+    @staticmethod
+    def get_application_status_by_user(user_id):
+        conn = sqlite3.connect(get_db_connection())
+        conn.row_factory = sqlite3.Row
+        cursor = conn.cursor()
+        cursor.execute("""
+            SELECT status FROM applications
+            WHERE user_id = ?
+            ORDER BY application_date DESC
+            LIMIT 1
+        """, (user_id,))
+        row = cursor.fetchone()
+        conn.close()
+        if row:
+            return row["status"]
+        else:
+            return None
