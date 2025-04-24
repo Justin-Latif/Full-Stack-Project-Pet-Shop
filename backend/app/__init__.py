@@ -3,6 +3,7 @@
 import os
 import sqlite3
 from flask import Flask
+from flask_cors import CORS
 from app.config import Config
 
 from app.routes.auth import auth_bp
@@ -17,6 +18,8 @@ DB_PATH = os.path.join(os.path.dirname(__file__), 'data', 'database.db')
 def create_app():
     app = Flask(__name__)
     app.config.from_object(Config)
+
+    CORS(app, resources={r"/api/*": {"origins": "http://localhost:5173"}})
 
     # Create all tables if they don't exist
     with app.app_context():
