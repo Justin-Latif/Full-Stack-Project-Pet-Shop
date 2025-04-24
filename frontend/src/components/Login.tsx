@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { userLogin } from "../services/apiService";
+
 
 export default function Login() {
   const [username, setUsername] = useState("");
@@ -17,16 +19,15 @@ export default function Login() {
     }
 
     try {
-      // Replace with your actual API call
-      // const response = await axios.post('/api/login', { username, password });
-
-      // For demo purposes, we'll simulate a successful login
-      setTimeout(() => {
-        navigate("/pets"); // Redirect to pets page
-      }, 500);
+      await userLogin(username, password);
+      
+      navigate('/pets');
+      
     } catch (err) {
-      setError("Invalid credentials");
+      setError('Invalid username or password');
     }
+
+
   };
 
   return (
