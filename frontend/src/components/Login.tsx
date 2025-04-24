@@ -32,9 +32,8 @@ export default function Login() {
   return (
     <div
       style={{
-        display: "flex",
-        justifyContent: "content",
-        alignItems: "center",
+        maxWidth: "400px",
+        margin: "50px auto",
         padding: "20px",
         border: "1px solid #ddd",
       }}
