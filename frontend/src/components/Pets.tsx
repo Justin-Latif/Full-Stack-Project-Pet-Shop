@@ -1,23 +1,38 @@
+import '../App.css';
+import { useNavigate } from 'react-router-dom';
+
 export default function Pets() {
+  const navigate = useNavigate();
   const pets = [
     { id: 1, name: "Fluffy", type: "Cat" },
     { id: 2, name: "Rex", type: "Dog" },
     { id: 3, name: "Tweety", type: "Bird" },
   ];
 
+  const handleAdopt = (petName: string) => {
+    alert(`You clicked Adopt on ${petName}`);
+    // You can later replace this with navigation or an API call
+  };
+
   return (
-    <div style={{ maxWidth: "600px", margin: "50px auto" }}>
-      <h2>Our Pets</h2>
-      <ul style={{ listStyle: "none", padding: 0 }}>
+    <div style={{ position: "relative" }}>
+      {/* Back to Login Button */}
+      <button className="back-button" onClick={() => navigate("/login")}>
+        Back to Login
+      </button>
+
+      <h2 style={{ textAlign: "center", marginTop: "2rem", color: "#fff" }}>Our Pets</h2>
+      <div className="pets-container">
         {pets.map((pet) => (
-          <li
-            key={pet.id}
-            style={{ padding: "10px", borderBottom: "1px solid #eee" }}
-          >
-            <strong>{pet.name}</strong> - {pet.type}
-          </li>
+          <div key={pet.id} className="pet-card">
+            <div className="pet-name">{pet.name}</div>
+            <div className="pet-type">{pet.type}</div>
+            <button className="adopt-button" onClick={() => handleAdopt(pet.name)}>
+              Adopt Me
+            </button>
+          </div>
         ))}
-      </ul>
+      </div>
     </div>
   );
 }
