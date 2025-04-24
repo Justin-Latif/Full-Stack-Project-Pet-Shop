@@ -32,13 +32,14 @@ export default function Login() {
   return (
     <div
       style={{
-        maxWidth: "400px",
-        margin: "50px auto",
+        display: "flex",
+        justifyContent: "content",
+        alignItems: "center",
         padding: "20px",
         border: "1px solid #ddd",
       }}
     >
-      <h2>Login</h2>
+      <h2>Login to Adopt!</h2>
       {error && <p style={{ color: "red" }}>{error}</p>}
       <form onSubmit={handleLogin}>
         <div style={{ marginBottom: "15px" }}>
@@ -47,7 +48,7 @@ export default function Login() {
             type="text"
             value={username}
             onChange={(e) => setUsername(e.target.value)}
-            style={{ width: "100%", padding: "8px" }}
+            style={{ width: "90%", padding: "8px" }}
           />
         </div>
         <div style={{ marginBottom: "15px" }}>
@@ -56,7 +57,7 @@ export default function Login() {
             type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            style={{ width: "100%", padding: "8px" }}
+            style={{ width: "90%", padding: "8px" }}
           />
         </div>
         <button
