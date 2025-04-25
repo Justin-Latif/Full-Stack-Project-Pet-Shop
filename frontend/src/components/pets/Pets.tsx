@@ -1,4 +1,4 @@
-import '../App.css';
+import './pet.css';
 import { useNavigate } from 'react-router-dom';
 
 export default function Pets() {
@@ -7,6 +7,7 @@ export default function Pets() {
     { id: 1, name: "Fluffy", type: "Cat" },
     { id: 2, name: "Rex", type: "Dog" },
     { id: 3, name: "Tweety", type: "Bird" },
+    { id: 4, name: "Chomper", type: "Rat" },
   ];
 
   const handleAdopt = (petName: string) => {
@@ -15,12 +16,12 @@ export default function Pets() {
   };
 
   return (
-    <div style={{ position: "relative" }}>
+    <div style={{ position: "relative", minHeight: "100vh", paddingTop: "3rem" }}>
       {/* Back to Login Button */}
       <button className="back-button" onClick={() => navigate("/login")}>
         Back to Login
       </button>
-
+      <div className="center-page">
       <h2 style={{ textAlign: "center", marginTop: "2rem", color: "#fff" }}>Our Pets</h2>
       <div className="pets-container">
         {pets.map((pet) => (
@@ -32,6 +33,7 @@ export default function Pets() {
             </button>
           </div>
         ))}
+      </div>
       </div>
     </div>
   );

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { userLogin } from "../services/apiService";
+import { userLogin } from "../../services/apiService";
 
 
 export default function Login() {
@@ -48,7 +48,7 @@ export default function Login() {
             type="text"
             value={username}
             onChange={(e) => setUsername(e.target.value)}
-            style={{ width: "100%", padding: "8px" }}
+            style={{ width: "90%", padding: "8px" }}
           />
         </div>
         <div style={{ marginBottom: "15px" }}>
@@ -57,7 +57,7 @@ export default function Login() {
             type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            style={{ width: "100%", padding: "8px" }}
+            style={{ width: "90%", padding: "8px" }}
           />
         </div>
         <button

@@ -1,6 +1,6 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import Login from "./components/Login";
-import Pets from "./components/Pets";
+import Login from "./components/login/Login";
+import Pets from "./components/pets/Pets";
 
 function App() {
   return (
