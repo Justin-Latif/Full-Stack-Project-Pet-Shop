@@ -1,13 +1,38 @@
 import '../App.css';
 import { useNavigate } from 'react-router-dom';
+import { getPetList } from '../services/apiService';
+import { useEffect, useState } from 'react';
 
 export default function Pets() {
+  const [error, setError] = useState("");
+
   const navigate = useNavigate();
-  const pets = [
-    { id: 1, name: "Fluffy", type: "Cat" },
-    { id: 2, name: "Rex", type: "Dog" },
-    { id: 3, name: "Tweety", type: "Bird" },
-  ];
+
+  interface Pet {
+    id: number;
+    name: string;
+    type: string;
+    breed: string;
+    age: number;
+    status: string;
+  }
+
+  const [pets, setPets] = useState<Pet[]>([]);
+
+  useEffect(() => {
+    const fetchPets = async () => {
+      try {
+        const petList = await getPetList();
+        setPets(petList);
+      } catch (err) {
+        setError("Error getting list of pets to adopt");
+      }
+    };
+
+    fetchPets();
+  }, []);
+
+  
 
   const handleAdopt = (petName: string) => {
     alert(`You clicked Adopt on ${petName}`);
