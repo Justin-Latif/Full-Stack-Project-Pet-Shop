@@ -37,4 +37,10 @@ export const getPetList = async() => {
         const errorData = await response.json();
         throw new Error(errorData.error || 'Could not get list of all animals');
     }
+
+    const data = await response.json();
+
+    console.log('API response data:', data);
+
+    return data;
 }
