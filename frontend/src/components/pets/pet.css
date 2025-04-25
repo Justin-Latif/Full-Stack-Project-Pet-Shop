@@ -1,0 +1,80 @@
+.pets-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;     /* Prevent vertical stretch */
+    padding: 2rem;
+    gap: 1.5rem;
+    max-width: 100%;
+    text-align: center;
+}
+  
+.pet-card {
+    background-color: #1f1f1f;
+    color: #f5f5f5;
+    border-radius: 12px;
+    padding: 1.5rem;
+    width: 260px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pet-card:hover {
+transform: translateY(-5px);
+box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+.pet-name {
+font-size: 1.6rem;
+font-weight: bold;
+margin-bottom: 0.5rem;
+}
+
+.pet-type {
+font-size: 1.1rem;
+color: #ccc;
+}
+
+.adopt-button {
+margin-top: 1rem;
+padding: 0.5rem 1rem;
+background-color: #646cff;
+color: #fff;
+border: none;
+border-radius: 8px;
+font-size: 0.95rem;
+font-weight: 500;
+cursor: pointer;
+transition: background-color 0.3s ease;
+}
+
+.adopt-button:hover {
+background-color: #4a4ee3;
+}
+
+.back-button {
+position: absolute;
+top: 1.5rem;
+left: 1.5rem; /* Use right: 1.5rem; if you want it top-right */
+background-color: #444;
+color: #fff;
+border: none;
+padding: 0.6rem 1.2rem;
+font-size: 0.9rem;
+border-radius: 8px;
+cursor: pointer;
+transition: background-color 0.3s ease;
+z-index: 1000;
+}
+
+.back-button:hover {
+background-color: #646cff;
+}
+
+.center-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 2rem;
+    width: 100%;
+}
