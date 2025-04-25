@@ -1,57 +1,76 @@
-from app import db
-from app.models.application import Application
+import sqlite3
 from datetime import datetime
+from app.db import get_db_connection  # assumes this exists and returns a conn with Row factory
 
 class AdoptionService:
-    """AdoptionService class"""
+    """Adoption service class"""
 
     @staticmethod
     def get_all_applications():
-        """Get all applications from the database"""
-        applications = Application.query.all()
+        conn = get_db_connection()
+        cursor = conn.execute('SELECT * FROM applications')
+        applications = cursor.fetchall()
+        conn.close()
+
         return [{
-            'id': app.id,
-            'user_id': app.user_id,
-            'pet_id': app.pet_id,
-            'applicant_name': app.applicant_name,
-            'applicant_email': app.applicant_email,
-            'application_date': app.application_date.isoformat(),
-            'status': app.status
+            'id': app['id'],
+            'user_id': app['user_id'],
+            'pet_id': app['pet_id'],
+            'applicant_name': app['applicant_name'],
+            'applicant_email': app['applicant_email'],
+            'application_date': app['application_date'],
+            'status': app['status']
         } for app in applications]
 
     @staticmethod
     def submit_application(data):
-        """Submit a new application to the database"""
         try:
-            application = Application(
-                user_id=data.get('user_id'),
-                pet_id=data.get('pet_id'),
-                applicant_name=data.get('applicant_name'),
-                applicant_email=data.get('applicant_email'),
-                status='pending',
-                application_date=datetime.utcnow()
-            )
-            
-            db.session.add(application)
-            db.session.commit()
-            
+            conn = get_db_connection()
+            cursor = conn.cursor()
+
+            now = datetime.now()
+
+            cursor.execute('''
+                INSERT INTO applications (user_id, pet_id, applicant_name, applicant_email, status, application_date)
+                VALUES (?, ?, ?, ?, ?, ?)
+            ''', (
+                data.get('user_id'),
+                data.get('pet_id'),
+                data.get('applicant_name'),
+                data.get('applicant_email'),
+                'pending',
+                now
+            ))
+
+            app_id = cursor.lastrowid
+            conn.commit()
+
             return {
-                'id': application.id,
-                'user_id': application.user_id,
-                'pet_id': application.pet_id,
-                'applicant_name': application.applicant_name,
-                'applicant_email': application.applicant_email,
-                'status': application.status,
-                'application_date': application.application_date.isoformat()
-            }
-        except Exception as e:
-            db.session.rollback()
-            return None
+                'message': 'Application submitted',
+                'id': app_id,
+                'user_id': data.get('user_id'),
+                'pet_id': data.get('pet_id'),
+                    'applicant_name': data.get('applicant_name'),
+                }
+        except sqlite3.Error as e:
+            conn.rollback()
+            raise RuntimeError(f'Database error: {e}') from e
+        finally:
+            conn.close()
 
     @staticmethod
     def get_application_status_by_user(user_id):
-        """Get application status for a specific user"""
-        application = Application.query.filter_by(user_id=user_id)\
-                                     .order_by(Application.application_date.desc())\
-                                     .first()
-        return application.status if application else None
+        conn = get_db_connection()
+        conn.row_factory = sqlite3.Row
+        cursor = conn.cursor()
+        cursor.execute("""
+            SELECT status FROM applications
+            WHERE user_id = ?
+            ORDER BY application_date DESC
+            LIMIT 1
+        """, (user_id,))
+        row = cursor.fetchone()
+        conn.close()
+        if row:
+            return row["status"]
+        return None
