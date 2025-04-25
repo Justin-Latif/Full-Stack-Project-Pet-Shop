@@ -1,6 +1,6 @@
 import './pet.css';
 import { useNavigate } from 'react-router-dom';
-import { getPetList } from '../services/apiService';
+import { getPetList } from '../../services/apiService';
 import { useEffect, useState } from 'react';
 
 export default function Pets() {
@@ -23,7 +23,7 @@ export default function Pets() {
     const fetchPets = async () => {
       try {
         const petList = await getPetList();
-        setPets(petList);
+        setPets(petList.results);
       } catch (err) {
         setError("Error getting list of pets to adopt");
       }

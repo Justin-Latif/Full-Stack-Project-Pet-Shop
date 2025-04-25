@@ -26,7 +26,7 @@ export const userLogin = async (username: string, password: string) => {
 
 
 export const getPetList = async() => {
-    const response = await  fetch(`${API_BASE}/pet/search)`, {
+    const response = await  fetch(`${API_BASE}/pet/search`, {
         method: 'GET',
         headers: {
             'Content-Type': 'application/json',
