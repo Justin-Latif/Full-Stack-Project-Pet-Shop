@@ -14,7 +14,7 @@ export default function Pets() {
     type: string;
     breed: string;
     age: number;
-    status: string;
+    description: string;
   }
 
   const [pets, setPets] = useState<Pet[]>([]);
@@ -47,11 +47,14 @@ export default function Pets() {
       </button>
       <div className="center-page">
       <h2 style={{ textAlign: "center", marginTop: "2rem", color: "#fff" }}>Our Pets</h2>
+      {error && <p style={{ color: "red", marginBottom: "1rem" }}>{error}</p>}
       <div className="pets-container">
         {pets.map((pet) => (
           <div key={pet.id} className="pet-card">
             <div className="pet-name">{pet.name}</div>
-            <div className="pet-type">{pet.type}</div>
+            <div className="pet-type">{pet.type} - {pet.breed}</div>
+            <div className="pet-age">Age: {pet.age}</div>
+            <div className="pet-description">{pet.description}</div>
             <button className="adopt-button" onClick={() => handleAdopt(pet.name)}>
               Adopt Me
             </button>
