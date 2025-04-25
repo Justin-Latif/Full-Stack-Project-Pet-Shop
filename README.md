@@ -12,8 +12,12 @@ https://trello.com/b/mSqjwTcR/group-project
 
 https://www.figma.com/proto/xBWzYtktJLqX2BXzHazgXw/Wireframe-Prototype?node-id=0-1&t=eF1r7ZBvd8oL2cop-1
 
-# Backend Setup
+# Quick Start: Running the App
 
-1. cd backend
-2. docker build -t team22 .
-3. docker run -d -p 5000:5000 team22
+1. **From the project root, start the containers:**
+```docker-compose up --build```
+This will:
+    Build and run the Flask API on port 5000
+    Build and serve the React frontend on port 5173
+Access the app at:
+http://localhost:5173
