@@ -39,7 +39,7 @@ export default function Login() {
         border: "1px solid #ddd",
       }}
     >
-      <h2>Login</h2>
+      <h2>Login to Adopt!</h2>
       {error && <p style={{ color: "red" }}>{error}</p>}
       <form onSubmit={handleLogin}>
         <div style={{ marginBottom: "15px" }}>
