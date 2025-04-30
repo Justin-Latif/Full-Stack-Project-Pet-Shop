@@ -12,7 +12,7 @@ class PetService:
         try:
             cursor = conn.cursor()
 
-            query = "SELECT id, name, breed, age, type, is_adopted FROM pets WHERE 1=1"
+            query = "SELECT id, name, breed, age, type, description FROM pets WHERE 1=1"
             params = []
 
             if breed:
@@ -29,7 +29,7 @@ class PetService:
                     "breed": row["breed"],
                     "age": row["age"],
                     "type": row["type"],
-                    "status": "Adopted" if row["is_adopted"] else "Available"
+                    "description": row["description"]
                 }
                 for row in rows
             ]
