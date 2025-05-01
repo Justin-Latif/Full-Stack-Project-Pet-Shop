@@ -1,64 +1,125 @@
 const API_BASE = "http://localhost:5000/api";
 
+// Auth functions
 export const userLogin = async (username: string, password: string) => {
-    const response = await fetch(`${API_BASE}/auth/login`, {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-            username: username,
-            password: password,
-        }),
-    });
+  const response = await fetch(`${API_BASE}/auth/login`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ username, password }),
+  });
 
-    if (!response.ok) {
-        const errorData = await response.json();
-        throw new Error(errorData.error || 'Failed to login');
-    }
+  if (!response.ok) {
+    const errorData = await response.json();
+    throw new Error(errorData.error || "Login failed");
+  }
 
-    const data = await response.json();
-    
-    console.log('API Response Data:', data);
-    return data;
+  const data = await response.json();
+  // Store token and user ID for future requests
+  if (data.token) {
+    localStorage.setItem("token", data.token);
+    localStorage.setItem("userId", data.user_id);
+  }
+  return data;
 };
 
+export const userLogout = () => {
+  localStorage.removeItem("token");
+  localStorage.removeItem("userId");
+};
 
+// Pet functions
+export const getPetList = async () => {
+  const response = await fetch(`${API_BASE}/pet/search`, {
+    method: "GET",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${localStorage.getItem("token")}`,
+    },
+  });
 
-export const getPetList = async() => {
-    const response = await  fetch(`${API_BASE}/pet/search`, {
-        method: 'GET',
-        headers: {
-            'Content-Type': 'application/json',
-        },
-    });
+  if (!response.ok) {
+    const errorData = await response.json();
+    throw new Error(errorData.error || "Failed to fetch pets");
+  }
 
-    if(!response.ok) {
-        const errorData = await response.json();
-        throw new Error(errorData.error || 'Could not get list of all animals');
-    }
+  return await response.json();
+};
 
-    const data = await response.json();
+// Adoption application functions
+export const submitAdoptionApplication = async (applicationData: {
+  pet_id: number;
+  applicant_name: string;
+  applicant_email: string;
+  applicant_phone?: string;
+  applicant_address?: string;
+}) => {
+  const token = localStorage.getItem("token");
+  if (!token) throw new Error("Authentication required");
 
-    console.log('API response data:', data);
+  const payload = {
+    animal_id: applicationData.pet_id, // Mapping to backend field name
+    user_id: localStorage.getItem("userId"),
+    applicant_name: applicationData.applicant_name,
+    applicant_email: applicationData.applicant_email,
+    applicant_phone: applicationData.applicant_phone || "",
+    applicant_address: applicationData.applicant_address || "",
+    status: "pending",
+    application_date: new Date().toISOString(),
+  };
 
-    return data;
-}
+  const response = await fetch(`${API_BASE}/adoption/application`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify(payload),
+  });
+
+  if (!response.ok) {
+    const errorData = await response.json();
+    throw new Error(errorData.error || "Application submission failed");
+  }
+
+  return await response.json();
+};
 
 export const getApplications = async () => {
-    const response = await fetch(`${API_BASE}/adoption/applications`, {
-        method: 'GET',
-        headers: {
-            'Content-Type': 'application/json',
-        },
-    });
+  const token = localStorage.getItem("token");
+  if (!token) throw new Error("Authentication required");
 
-    if (!response.ok) {
-        const errorData = await response.json();
-        throw new Error(errorData.error || 'Could not fetch applications');
-    }
+  const response = await fetch(`${API_BASE}/adoption/applications`, {
+    method: "GET",
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
 
-    const data = await response.json();
-    console.log('Fetched applications:', data);
-    return data;
+  if (!response.ok) {
+    const errorData = await response.json();
+    throw new Error(errorData.error || "Failed to fetch applications");
+  }
+
+  return await response.json();
+};
+
+export const getApplicationStatus = async (userId: string) => {
+  const token = localStorage.getItem("token");
+  if (!token) throw new Error("Authentication required");
+
+  const response = await fetch(`${API_BASE}/adoption/status/${userId}`, {
+    method: "GET",
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
+
+  if (!response.ok) {
+    const errorData = await response.json();
+    throw new Error(errorData.error || "Failed to fetch application status");
+  }
+
+  return await response.json();
 };
