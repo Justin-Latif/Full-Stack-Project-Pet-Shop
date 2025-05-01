@@ -11,13 +11,18 @@ from app.routes.admin import admin_bp
 from app.routes.adoption import adoption_bp
 from app.routes.user import user_bp
 from app.routes.pet import pet_bp
+from app.routes.oauth import oauth_bp
 from app.sample_data import create_sample_data
 
 DB_PATH = os.path.join(os.path.dirname(__file__), 'data', 'database.db')
 
 def create_app():
     app = Flask(__name__)
+    app.config['SECRET_KEY'] = "abc123"
+    app.config['GITHUB_CLIENT_ID'] = "0be2ed9d19fb7fa446c3"
+    app.config['GITHUB_CLIENT_SECRET'] = "4310fcac2370bd2b56585689b1cd3393ed82d3dd"
     app.config.from_object(Config)
+
 
     CORS(app, resources={r"/api/*": {"origins": "http://localhost:5173"}})
 
@@ -86,5 +91,6 @@ def create_app():
     app.register_blueprint(adoption_bp, url_prefix='/api/adoption')
     app.register_blueprint(user_bp, url_prefix='/api/user')
     app.register_blueprint(pet_bp, url_prefix='/api/pet')
+    app.register_blueprint(oauth_bp, url_prefix='/api/oauth')
 
     return app

@@ -30,6 +30,10 @@ export default function Login() {
 
   };
 
+  const oauthLogin = (provider: "google" | "github") => {
+    window.location.href = `http://localhost:5000/api/oauth/${provider}/login`;
+  };
+
   return (
     <div
       style={{
@@ -71,6 +75,12 @@ export default function Login() {
         >
           Login
         </button>
+
+        <p className="flex flex-col gap-3">
+          <button className="btn btn-primary" onClick={() => oauthLogin("google")}> Login with Google </button>
+
+          <button className="btn btn-primary" onClick={() => oauthLogin("github")}> Login with GitHub </button>
+        </p>
       </form>
     </div>
   );
