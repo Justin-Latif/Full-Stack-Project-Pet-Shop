@@ -1,12 +1,15 @@
-import './pet.css';
-import { useNavigate } from 'react-router-dom';
-import { getPetList } from '../../services/apiService';
-import { useEffect, useState } from 'react';
+import "./pet.css";
+import { useNavigate } from "react-router-dom";
+import { getPetList } from "../../services/apiService";
+import { useEffect, useState } from "react";
+import Questionnaire, {
+  AdoptionFormData,
+} from "../questionnaire/Questionnaire";
 
 export default function Pets() {
   const [error, setError] = useState("");
-
   const navigate = useNavigate();
+  const [selectedPet, setSelectedPet] = useState<Pet | null>(null); // Add this state
 
   interface Pet {
     id: number;
@@ -32,15 +35,30 @@ export default function Pets() {
     fetchPets();
   }, []);
 
-  
+  const handleAdopt = (pet: Pet) => {
+    // Updated to take the whole pet object
+    setSelectedPet(pet);
+  };
 
-  const handleAdopt = (petName: string) => {
-    alert(`You clicked Adopt on ${petName}`);
-    // You can later replace this with navigation or an API call
+  const handleSubmitQuestionnaire = (formData: AdoptionFormData) => {
+    // Here you would typically send the data to your API
+    console.log("Submitting application:", formData);
+    alert(
+      `Thank you for your application to adopt ${selectedPet?.name}! We'll contact you soon.`
+    );
+
+    // Reset the selected pet after submission
+    setSelectedPet(null);
+  };
+
+  const handleCloseQuestionnaire = () => {
+    setSelectedPet(null);
   };
 
   return (
-    <div style={{ position: "relative", minHeight: "100vh", paddingTop: "3rem" }}>
+    <div
+      style={{ position: "relative", minHeight: "100vh", paddingTop: "3rem" }}
+    >
       {/* Back to Login Button */}
       <div className="page-actions">
         <button className="back-button" onClick={() => navigate("/login")}>
@@ -51,22 +69,38 @@ export default function Pets() {
         </button>
       </div>
       <div className="center-page">
-      <h2 style={{ textAlign: "center", marginTop: "2rem", color: "#fff" }}>Our Pets</h2>
-      {error && <p style={{ color: "red", marginBottom: "1rem" }}>{error}</p>}
-      <div className="pets-container">
-        {pets.map((pet) => (
-          <div key={pet.id} className="pet-card">
-            <div className="pet-name">{pet.name}</div>
-            <div className="pet-type">{pet.type} - {pet.breed}</div>
-            <div className="pet-age">Age: {pet.age}</div>
-            <div className="pet-description">{pet.description}</div>
-            <button className="adopt-button" onClick={() => handleAdopt(pet.name)}>
-              Adopt Me
-            </button>
-          </div>
-        ))}
+        <h2 style={{ textAlign: "center", marginTop: "2rem", color: "#fff" }}>
+          Our Pets
+        </h2>
+        {error && <p style={{ color: "red", marginBottom: "1rem" }}>{error}</p>}
+        <div className="pets-container">
+          {pets.map((pet) => (
+            <div key={pet.id} className="pet-card">
+              <div className="pet-name">{pet.name}</div>
+              <div className="pet-type">
+                {pet.type} - {pet.breed}
+              </div>
+              <div className="pet-age">Age: {pet.age}</div>
+              <div className="pet-description">{pet.description}</div>
+              <button className="adopt-button" onClick={() => handleAdopt(pet)}>
+                {" "}
+                {/* Updated to pass whole pet */}
+                Adopt Me
+              </button>
+            </div>
+          ))}
+        </div>
       </div>
-      </div>
+
+      {/* Add the Questionnaire modal at the bottom of the return statement */}
+      {selectedPet && (
+        <Questionnaire
+          petId={selectedPet.id}
+          petName={selectedPet.name}
+          onClose={handleCloseQuestionnaire}
+          onSubmit={handleSubmitQuestionnaire}
+        />
+      )}
     </div>
   );
 }
