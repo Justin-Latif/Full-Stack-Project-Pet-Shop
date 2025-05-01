@@ -46,7 +46,7 @@ export default function Questionnaire({
     e.preventDefault();
 
     // In a real app, user_id would come from your authentication system
-    const user_id = "current_user_id"; // You'll need to replace this
+    const user_id = localStorage.getItem("userId") || "";
 
     const completeFormData: AdoptionFormData = {
       ...formData,

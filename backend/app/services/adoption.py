@@ -28,30 +28,32 @@ class AdoptionService:
             conn = get_db_connection()
             cursor = conn.cursor()
 
-            now = datetime.now()
-
             cursor.execute('''
-                INSERT INTO applications (user_id, pet_id, applicant_name, applicant_email, status, application_date)
-                VALUES (?, ?, ?, ?, ?, ?)
+                INSERT INTO applications 
+                (user_id, pet_id, applicant_name, applicant_email, 
+                applicant_phone, applicant_address, status, application_date)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
             ''', (
-                data.get('user_id'),
-                data.get('pet_id'),
-                data.get('applicant_name'),
-                data.get('applicant_email'),
+                data['user_id'],
+                data['pet_id'],
+                data['applicant_name'],
+                data['applicant_email'],
+                data.get('applicant_phone', ''),
+                data.get('applicant_address', ''),
                 'pending',
-                now
+                datetime.now()
             ))
 
             app_id = cursor.lastrowid
             conn.commit()
 
             return {
-                'message': 'Application submitted',
                 'id': app_id,
-                'user_id': data.get('user_id'),
-                'pet_id': data.get('pet_id'),
-                    'applicant_name': data.get('applicant_name'),
-                }
+                'user_id': data['user_id'],
+                'pet_id': data['pet_id'],
+                'applicant_name': data['applicant_name'],
+                'status': 'pending'
+            }
         except sqlite3.Error as e:
             conn.rollback()
             raise RuntimeError(f'Database error: {e}') from e
