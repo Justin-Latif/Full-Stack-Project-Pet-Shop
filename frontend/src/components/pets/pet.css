@@ -77,4 +77,31 @@ background-color: #646cff;
     align-items: center;
     padding-top: 2rem;
     width: 100%;
+    width: 100vw;
+    max-width: 100%;
 }
+
+.application-status {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    background-color: #444;
+    color: #fff;
+    border: none;
+    padding: 0.6rem 1.2rem;
+    font-size: 0.9rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    width: auto;
+  }
+  
+.application-status:hover {
+    background-color: #646cff;
+}
+  
+.page-actions {
+    width: 100%;
+    height: 0; /* collapse height to allow absolute positioning only */
+}
+  

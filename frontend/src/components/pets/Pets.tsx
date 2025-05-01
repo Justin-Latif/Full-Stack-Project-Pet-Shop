@@ -42,9 +42,14 @@ export default function Pets() {
   return (
     <div style={{ position: "relative", minHeight: "100vh", paddingTop: "3rem" }}>
       {/* Back to Login Button */}
-      <button className="back-button" onClick={() => navigate("/login")}>
-        Back to Login
-      </button>
+      <div className="page-actions">
+        <button className="back-button" onClick={() => navigate("/login")}>
+          Back to Login
+        </button>
+        <button className="application-status" onClick={() => navigate("/applications")}>
+          View Applications
+        </button>
+      </div>
       <div className="center-page">
       <h2 style={{ textAlign: "center", marginTop: "2rem", color: "#fff" }}>Our Pets</h2>
       {error && <p style={{ color: "red", marginBottom: "1rem" }}>{error}</p>}

@@ -44,3 +44,21 @@ export const getPetList = async() => {
 
     return data;
 }
+
+export const getApplications = async () => {
+    const response = await fetch(`${API_BASE}/adoption/applications`, {
+        method: 'GET',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+    });
+
+    if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.error || 'Could not fetch applications');
+    }
+
+    const data = await response.json();
+    console.log('Fetched applications:', data);
+    return data;
+};
