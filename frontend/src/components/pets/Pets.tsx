@@ -1,4 +1,4 @@
-import "./pet.css";
+import "./Pets.css";
 import { useNavigate } from "react-router-dom";
 import { getPetList } from "../../services/apiService";
 import { useEffect, useState } from "react";
@@ -10,7 +10,8 @@ import { submitAdoptionApplication } from "../../services/apiService";
 export default function Pets() {
   const [error, setError] = useState("");
   const navigate = useNavigate();
-  const [selectedPet, setSelectedPet] = useState<Pet | null>(null); // Add this state
+  const [selectedPet, setSelectedPet] = useState<Pet | null>(null);
+  const [selectedType, setSelectedType] = useState("all");
 
   interface Pet {
     id: number;
@@ -26,7 +27,11 @@ export default function Pets() {
   useEffect(() => {
     const fetchPets = async () => {
       try {
-        const petList = await getPetList();
+        const query = new URLSearchParams(
+          selectedType !== "all" ? { type: selectedType } : {}
+        ).toString();
+
+        const petList = await getPetList(query);
         setPets(petList.results);
       } catch (err) {
         setError("Error getting list of pets to adopt");
@@ -34,10 +39,9 @@ export default function Pets() {
     };
 
     fetchPets();
-  }, []);
+  }, [selectedType]);
 
   const handleAdopt = (pet: Pet) => {
-    // Updated to take the whole pet object
     setSelectedPet(pet);
   };
 
@@ -60,7 +64,7 @@ export default function Pets() {
       }
       alert(errorMessage);
     } finally {
-      setSelectedPet(null); // This will close the modal in all cases
+      setSelectedPet(null);
     }
   };
 
@@ -72,7 +76,6 @@ export default function Pets() {
     <div
       style={{ position: "relative", minHeight: "100vh", paddingTop: "3rem" }}
     >
-      {/* Back to Login Button */}
       <div className="page-actions">
         <button className="back-button" onClick={() => navigate("/login")}>
           Back to Login
@@ -88,19 +91,32 @@ export default function Pets() {
         <h2 style={{ textAlign: "center", marginTop: "2rem", color: "#fff" }}>
           Our Pets
         </h2>
+
+        <div className="filter-control">
+          <select
+            value={selectedType}
+            onChange={(e) => setSelectedType(e.target.value)}
+            className="type-filter"
+          >
+            <option value="all">All Pets</option>
+            <option value="dog">Dogs</option>
+            <option value="cat">Cats</option>
+            <option value="other">Other Animals</option>
+          </select>
+        </div>
+
         {error && <p style={{ color: "red", marginBottom: "1rem" }}>{error}</p>}
         <div className="pets-container">
           {pets.map((pet) => (
             <div key={pet.id} className="pet-card">
               <div className="pet-name">{pet.name}</div>
               <div className="pet-type">
-                {pet.type} - {pet.breed}
+                {pet.type.charAt(0).toUpperCase() + pet.type.slice(1)} -{" "}
+                {pet.breed}
               </div>
               <div className="pet-age">Age: {pet.age}</div>
               <div className="pet-description">{pet.description}</div>
               <button className="adopt-button" onClick={() => handleAdopt(pet)}>
-                {" "}
-                {/* Updated to pass whole pet */}
                 Adopt Me
               </button>
             </div>
@@ -108,7 +124,6 @@ export default function Pets() {
         </div>
       </div>
 
-      {/* Add the Questionnaire modal at the bottom of the return statement */}
       {selectedPet && (
         <Questionnaire
           petId={selectedPet.id}
