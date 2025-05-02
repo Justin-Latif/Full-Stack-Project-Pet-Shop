@@ -30,8 +30,8 @@ export const userLogout = () => {
 };
 
 // Pet functions
-export const getPetList = async () => {
-  const response = await fetch(`${API_BASE}/pet/search`, {
+export const getPetList = async (queryParams = "") => {
+  const response = await fetch(`${API_BASE}/pet/search?${queryParams}`, {
     method: "GET",
     headers: {
       "Content-Type": "application/json",
