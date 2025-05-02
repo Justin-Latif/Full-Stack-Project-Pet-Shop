@@ -81,6 +81,10 @@
   cursor: pointer;
 }
 
+.cancel-button:hover {
+  background-color: #9d1a1a;
+}
+
 .submit-button {
   padding: 0.5rem 1rem;
   background-color: #4caf50;

@@ -59,8 +59,8 @@ export const submitAdoptionApplication = async (applicationData: {
   if (!token) throw new Error("Authentication required");
 
   const payload = {
-    animal_id: applicationData.pet_id, // Mapping to backend field name
-    user_id: localStorage.getItem("userId"),
+    pet_id: applicationData.pet_id,
+    user_id: parseInt(localStorage.getItem("userId") || "0", 10), // Parse to integer
     applicant_name: applicationData.applicant_name,
     applicant_email: applicationData.applicant_email,
     applicant_phone: applicationData.applicant_phone || "",

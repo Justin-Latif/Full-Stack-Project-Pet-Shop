@@ -65,6 +65,8 @@ def create_app():
                 pet_id INTEGER,
                 applicant_name TEXT,
                 applicant_email TEXT,
+                applicant_phone TEXT,
+                applicant_address TEXT,
                 status TEXT,
                 application_date TEXT,
                 FOREIGN KEY (user_id) REFERENCES users (id),

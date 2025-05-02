@@ -63,9 +63,6 @@ export default function Questionnaire({
   return (
     <div className="questionnaire-modal">
       <div className="questionnaire-content">
-        <button className="close-button" onClick={onClose}>
-          ×
-        </button>
         <h2>Adoption Application for {petName}</h2>
         <p>Please fill out this form to apply for adopting {petName}.</p>
 

@@ -127,12 +127,12 @@ def submit_application():
 
     # Map response back to frontend field names
     return jsonify({
-        "id": result.id,
-        "user_id": result.user_id,
-        "pet_id": result.animal_id,  # Map animal_id back to pet_id
-        "status": result.status,
-        "applicant_name": result.applicant_name,
-        "applicant_email": result.applicant_email
+        "id": result['id'],  # Changed from result.id to result['id']
+        "user_id": result['user_id'],
+        "pet_id": result['pet_id'],
+        "status": result['status'],
+        "applicant_name": result['applicant_name'],
+        "applicant_email": result['applicant_email']
     }), 201
 
 @adoption_bp.route('/status/<int:user_id>', methods=['GET'])

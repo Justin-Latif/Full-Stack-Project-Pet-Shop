@@ -52,6 +52,7 @@ class AdoptionService:
                 'user_id': data['user_id'],
                 'pet_id': data['pet_id'],
                 'applicant_name': data['applicant_name'],
+                'applicant_email': data['applicant_email'],
                 'status': 'pending'
             }
         except sqlite3.Error as e:
