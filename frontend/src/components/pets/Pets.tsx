@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import Questionnaire, {
   AdoptionFormData,
 } from "../questionnaire/Questionnaire";
+import { submitAdoptionApplication } from "../../services/apiService";
 
 export default function Pets() {
   const [error, setError] = useState("");
@@ -40,15 +41,27 @@ export default function Pets() {
     setSelectedPet(pet);
   };
 
-  const handleSubmitQuestionnaire = (formData: AdoptionFormData) => {
-    // Here you would typically send the data to your API
-    console.log("Submitting application:", formData);
-    alert(
-      `Thank you for your application to adopt ${selectedPet?.name}! We'll contact you soon.`
-    );
-
-    // Reset the selected pet after submission
-    setSelectedPet(null);
+  const handleSubmitQuestionnaire = async (formData: AdoptionFormData) => {
+    try {
+      await submitAdoptionApplication({
+        pet_id: formData.pet_id,
+        applicant_name: formData.applicant_name,
+        applicant_email: formData.applicant_email,
+        applicant_phone: formData.applicant_phone,
+        applicant_address: formData.applicant_address,
+      });
+      alert(
+        `Thank you for your application to adopt ${selectedPet?.name}! We'll contact you soon.`
+      );
+    } catch (error) {
+      let errorMessage = "Submission failed";
+      if (error instanceof Error) {
+        errorMessage = error.message;
+      }
+      alert(errorMessage);
+    } finally {
+      setSelectedPet(null); // This will close the modal in all cases
+    }
   };
 
   const handleCloseQuestionnaire = () => {
@@ -64,7 +77,10 @@ export default function Pets() {
         <button className="back-button" onClick={() => navigate("/login")}>
           Back to Login
         </button>
-        <button className="application-status" onClick={() => navigate("/applications")}>
+        <button
+          className="application-status"
+          onClick={() => navigate("/applications")}
+        >
           View Applications
         </button>
       </div>
