@@ -61,25 +61,28 @@ def create_sample_data(conn):
          'Dog', 
          'age': 3, 
          'breed': 'Labrador', 
-         'description': 'Friendly dog'},
+         'description': 'Friendly dog',
+         'image_url': 'https://images.dog.ceo/breeds/terrier-scottish/n02097298_12063.jpg'},
         {'name': 'Whiskers',
          'type': 'Cat', 
          'age': 2, 
          'breed': 'Siamese', 
-         'description': 'Quiet cat'}
+         'description': 'Quiet cat',
+         'image_url': 'https://www.argospetinsurance.co.uk/assets/uploads/2017/12/cat-pet-animal-domestic-104827.jpeg'}
     ]
 
     pet_ids = []
     for pet in pets:
         cursor.execute('''
-            INSERT INTO pets (name, type, age, breed, description)
-            VALUES (?, ?, ?, ?, ?)
+            INSERT INTO pets (name, type, age, breed, description, image_url)
+            VALUES (?, ?, ?, ?, ?, ?)
         ''', (
             pet['name'],
             pet['type'],
             pet['age'],
             pet['breed'],
-            pet['description']
+            pet['description'],
+            pet['image_url']
         ))
         pet_ids.append(cursor.lastrowid)
 

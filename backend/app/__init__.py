@@ -50,6 +50,7 @@ def create_app():
                 age INTEGER,
                 breed TEXT,
                 description TEXT,
+                image_url TEXT,
                 is_adopted BOOLEAN DEFAULT 0,
                 adoption_date TEXT,
                 owner_id INTEGER,
