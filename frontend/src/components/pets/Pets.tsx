@@ -20,6 +20,8 @@ export default function Pets() {
     breed: string;
     age: number;
     description: string;
+    image_url: string;
+    is_adopted: boolean;
   }
 
   const [pets, setPets] = useState<Pet[]>([]);
@@ -42,6 +44,10 @@ export default function Pets() {
   }, [selectedType]);
 
   const handleAdopt = (pet: Pet) => {
+    if (pet.is_adopted) {
+      alert("This pet has already been adopted!");
+      return;
+    }
     setSelectedPet(pet);
   };
 
@@ -57,6 +63,9 @@ export default function Pets() {
       alert(
         `Thank you for your application to adopt ${selectedPet?.name}! We'll contact you soon.`
       );
+      // Refresh pet list to update adoption status
+      const updatedList = await getPetList();
+      setPets(updatedList.results);
     } catch (error) {
       let errorMessage = "Submission failed";
       if (error instanceof Error) {
@@ -108,17 +117,46 @@ export default function Pets() {
         {error && <p style={{ color: "red", marginBottom: "1rem" }}>{error}</p>}
         <div className="pets-container">
           {pets.map((pet) => (
-            <div key={pet.id} className="pet-card">
-              <div className="pet-name">{pet.name}</div>
-              <div className="pet-type">
-                {pet.type.charAt(0).toUpperCase() + pet.type.slice(1)} -{" "}
-                {pet.breed}
+            <div className="pet-card">
+              <div className="pet-image-container">
+                {pet.image_url ? (
+                  <img
+                    src={pet.image_url}
+                    alt={pet.name}
+                    className="pet-image"
+                    onError={(e) => {
+                      const container = e.currentTarget.parentElement;
+                      if (container) {
+                        container.innerHTML =
+                          '<div class="image-fallback">Image not available</div>';
+                      }
+                    }}
+                  />
+                ) : (
+                  <div className="image-fallback">No image available</div>
+                )}
               </div>
-              <div className="pet-age">Age: {pet.age}</div>
-              <div className="pet-description">{pet.description}</div>
-              <button className="adopt-button" onClick={() => handleAdopt(pet)}>
-                Adopt Me
-              </button>
+              <div className="pet-card-content">
+                <div className="pet-name">{pet.name}</div>
+                <div className="pet-type">
+                  {pet.type.charAt(0).toUpperCase() + pet.type.slice(1)} -{" "}
+                  {pet.breed}
+                </div>
+                <div className="pet-meta">
+                  <span className="pet-age">Age: {pet.age}</span>
+                  {pet.is_adopted && (
+                    <span className="adopted-label">Adopted</span>
+                  )}
+                </div>
+                <div className="pet-description">{pet.description}</div>
+                <button
+                  className={`adopt-button ${pet.is_adopted ? "disabled" : ""}`}
+                  onClick={() => handleAdopt(pet)}
+                  disabled={pet.is_adopted}
+                >
+                  {pet.is_adopted ? "Already Adopted" : "Adopt Me"}
+                </button>
+              </div>
             </div>
           ))}
         </div>
