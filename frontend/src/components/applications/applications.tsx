@@ -13,6 +13,8 @@ interface Application {
     status: string;
 }
 
+const adminUserIds = [1];
+
 export default function Applications() {
   const [applications, setApplications] = useState<Application[]>([]);
   const [error, setError] = useState("");
@@ -21,14 +23,30 @@ export default function Applications() {
   useEffect(() => {
     const fetchApplications = async () => {
       try {
-        const response = await getApplications(); // must return { results: Application[] }
-        setApplications(response.applications);
+        const response = await getApplications();
+        const allApps: Application[] = response.applications;
+  
+        const userIdString = localStorage.getItem("userId");
+        if (!userIdString) {
+          setApplications([]);
+          return;
+        }
+  
+        const userId = parseInt(userIdString, 10);
+        const isAdmin = adminUserIds.includes(userId);
+  
+        const filteredApps = isAdmin
+          ? allApps
+          : allApps.filter(app => app.user_id === userId);
+  
+        setApplications(filteredApps);
       } catch (err) {
         setError("Failed to fetch application statuses.");
       }
     };
     fetchApplications();
   }, []);
+  
 
   return (
     <div className="applications-page">
