@@ -102,7 +102,7 @@ def submit_application():
               example: "Missing required field: applicant_name"
     """
     data = request.get_json()
-    
+
     # Validate required fields
     required_fields = ['user_id', 'pet_id', 'applicant_name', 'applicant_email']
     for field in required_fields:

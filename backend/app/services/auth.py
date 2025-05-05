@@ -31,7 +31,7 @@ class AuthService:
                 "message": "Login succesful",
                 "admin": True
             }, 200
-        
+
         return {
             "token": f"auth-token-{user['id']}",
             "user_id": user['id'],
