@@ -1,124 +1,111 @@
 from flask import Blueprint, request, jsonify
-from app.services.pet import PetService
+from app.db import get_db_connection
 
 pet_bp = Blueprint('pet_bp', __name__)
-
 
 @pet_bp.route('/search', methods=['GET'])
 def search_pets():
     """
-    Search for pets by breed and/or location
+    Search pets with optional type filtering
     ---
     tags:
       - Pets
     parameters:
-      - name: breed
+      - name: type
         in: query
         type: string
         required: false
-        description: Filter by breed (e.g., "Labrador")
-      - name: location
-        in: query
-        type: string
-        required: false
-        description: Filter by location (e.g., "Boston")
+        description: Filter pets by type (e.g., dog, cat, other)
+        example: dog
     responses:
       200:
-        description: A list of pets matching the search criteria
+        description: List of pets matching criteria
         schema:
           type: object
           properties:
             results:
               type: array
               items:
-                type: object
-                properties:
-                  id:
-                    type: integer
-                    example: 1
-                  name:
-                    type: string
-                    example: "Max"
-                  breed:
-                    type: string
-                    example: "Beagle"
-                  age:
-                    type: integer
-                    example: 4
-                  location:
-                    type: string
-                    example: "New Haven"
+                $ref: '#/definitions/Pet'
+      500:
+        description: Server error
     """
-    breed = request.args.get('breed')
-    pets = PetService.search_pets(breed)
-    return jsonify({"results": pets}), 200
+    pet_type = request.args.get('type', '').lower()
 
+    query = "SELECT * FROM pets"
+    params = []
+    
+    if pet_type:
+        query += " WHERE LOWER(type) = ?"
+        params.append(pet_type)
+    
+    conn = get_db_connection()
+    pets = conn.execute(query, params).fetchall()
+    conn.close()
+    
+    return jsonify({"results": [dict(pet) for pet in pets]}), 200
 
 @pet_bp.route('/', methods=['POST'])
 def add_pet():
     """
-    Add a new pet to the adoption database
+    Create a new pet profile
     ---
     tags:
       - Pets
     parameters:
       - in: body
-        name: body
+        name: pet
         required: true
         schema:
-          type: object
-          required:
-            - name
-            - breed
-            - age
-            - location
-          properties:
-            name:
-              type: string
-              example: "Luna"
-            breed:
-              type: string
-              example: "German Shepherd"
-            age:
-              type: integer
-              example: 2
-            location:
-              type: string
-              example: "Hartford"
+          $ref: '#/definitions/PetInput'
     responses:
       201:
-        description: Pet added successfully
+        description: Pet created successfully
         schema:
-        type: object
-        properties:
-            message:
-            type: string
-            example: "Pet profile created"
-            pet:
-            type: object
-            properties:
-              name:
-                type: string
-                example: "Luna"
-              breed:
-                type: string
-                example: "German Shepherd"
-              age:
-                type: integer
-                example: 2
-              location:
-                type: string
-                example: "Hartford"
+          $ref: '#/definitions/Pet'
+      400:
+        description: Missing required fields
+      500:
+        description: Database error
     """
     data = request.get_json()
-    result = PetService.add_pet(data)
-    return jsonify(result), 201
+    required_fields = ['name', 'type', 'age']
+    
+    for field in required_fields:
+        if field not in data:
+            return jsonify({"error": f"Missing required field: {field}"}), 400
 
+    conn = get_db_connection()
+    try:
+        cursor = conn.cursor()
+        cursor.execute('''
+            INSERT INTO pets (
+                name, type, breed, age, description, image_url
+            ) VALUES (?, ?, ?, ?, ?, ?)
+        ''', (
+            data['name'],
+            data['type'],
+            data.get('breed', ''),
+            data['age'],
+            data.get('description', ''),
+            data.get('image_url', '')
+        ))
+        pet_id = cursor.lastrowid
+        conn.commit()
+        
+        new_pet = conn.execute('SELECT * FROM pets WHERE id = ?', (pet_id,)).fetchone()
+        return jsonify({"message": "Pet created", "pet": dict(new_pet)}), 201
+        
+    except Exception as e:
+        conn.rollback()
+        return jsonify({"error": str(e)}), 500
+    finally:
+        conn.close()
 
 @pet_bp.route('/<int:pet_id>', methods=['PUT'])
 def update_pet(pet_id):
     """
-    Update information for an existing pet
+    Update an existing pet's information
     ---
     tags:
       - Pets
@@ -127,46 +114,61 @@ def update_pet(pet_id):
         in: path
         type: integer
         required: true
-        description: ID of the pet to update
+        description: ID of pet to update
       - in: body
-        name: body
+        name: updates
         required: true
         schema:
-          type: object
-          properties:
-            name:
-              type: string
-              example: "Rocky"
-            breed:
-              type: string
-              example: "Bulldog"
-            age:
-              type: integer
-              example: 5
-            location:
-              type: string
-              example: "Stamford"
+          $ref: '#/definitions/PetUpdate'
     responses:
       200:
-        description: Pet information updated successfully
+        description: Pet updated successfully
         schema:
-          type: object
-          properties:
-            message:
-              type: string
-              example: "Pet updated"
-            updated_data:
-              type: object
+          $ref: '#/definitions/Pet'
+      400:
+        description: No valid fields to update
+      404:
+        description: Pet not found
+      500:
+        description: Database error
     """
     data = request.get_json()
-    result = PetService.update_pet(pet_id, data)
-    return jsonify(result), 200
-
+    updates = []
+    params = []
+    
+    updatable_fields = ['name', 'type', 'breed', 'age', 'description', 'image_url']
+    
+    for field in updatable_fields:
+        if field in data:
+            updates.append(f"{field} = ?")
+            params.append(data[field])
+    
+    if not updates:
+        return jsonify({"error": "No valid fields to update"}), 400
+    
+    params.append(pet_id)
+    
+    conn = get_db_connection()
+    try:
+        conn.execute(f'UPDATE pets SET {", ".join(updates)} WHERE id = ?', params)
+        conn.commit()
+        
+        updated_pet = conn.execute('SELECT * FROM pets WHERE id = ?', (pet_id,)).fetchone()
+        if not updated_pet:
+            return jsonify({"error": "Pet not found"}), 404
+            
+        return jsonify({"message": "Pet updated", "pet": dict(updated_pet)}), 200
+        
+    except Exception as e:
+        conn.rollback()
+        return jsonify({"error": str(e)}), 500
+    finally:
+        conn.close()
 
 @pet_bp.route('/<int:pet_id>', methods=['GET'])
 def get_pet(pet_id):
     """
-    Get details of a specific pet
+    Get detailed information about a specific pet
     ---
     tags:
       - Pets
@@ -175,28 +177,20 @@ def get_pet(pet_id):
         in: path
         type: integer
         required: true
-        description: ID of the pet to retrieve
+        description: ID of pet to retrieve
     responses:
       200:
-        description: Pet details retrieved successfully
+        description: Pet details
         schema:
-          type: object
-          properties:
-            id:
-              type: integer
-              example: 3
-            name:
-              type: string
-              example: "Charlie"
-            breed:
-              type: string
-              example: "Golden Retriever"
-            age:
-              type: integer
-              example: 1
-            location:
-              type: string
-              example: "Norwalk"
+          $ref: '#/definitions/Pet'
+      404:
+        description: Pet not found
     """
-    pet = PetService.get_pet_by_id(pet_id)
-    return jsonify(pet), 200
+    conn = get_db_connection()
+    pet = conn.execute('SELECT * FROM pets WHERE id = ?', (pet_id,)).fetchone()
+    conn.close()
+    
+    if not pet:
+        return jsonify({"error": "Pet not found"}), 404
+    
+    return jsonify(dict(pet)), 200
