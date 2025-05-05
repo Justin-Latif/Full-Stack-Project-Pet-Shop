@@ -68,8 +68,7 @@ def create_sample_data(conn):
          'age': 2, 
          'breed': 'Siamese', 
          'description': 'Quiet cat',
-         'image_url': 
-         'https://www.argospetinsurance.co.uk/assets/uploads/2017/12/cat-pet-animal-domestic-104827.jpeg'}
+         'image_url': 'https://www.argospetinsurance.co.uk/assets/uploads/2017/12/cat-pet-animal-domestic-104827.jpeg'}
     ]
 
     pet_ids = []

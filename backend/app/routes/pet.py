@@ -34,15 +34,15 @@ def search_pets():
 
     query = "SELECT * FROM pets"
     params = []
-    
+
     if pet_type:
         query += " WHERE LOWER(type) = ?"
         params.append(pet_type)
-    
+
     conn = get_db_connection()
     pets = conn.execute(query, params).fetchall()
     conn.close()
-    
+
     return jsonify({"results": [dict(pet) for pet in pets]}), 200
 
 @pet_bp.route('/', methods=['POST'])
@@ -70,7 +70,7 @@ def add_pet():
     """
     data = request.get_json()
     required_fields = ['name', 'type', 'age']
-    
+
     for field in required_fields:
         if field not in data:
             return jsonify({"error": f"Missing required field: {field}"}), 400
@@ -92,10 +92,10 @@ def add_pet():
         ))
         pet_id = cursor.lastrowid
         conn.commit()
-        
+
         new_pet = conn.execute('SELECT * FROM pets WHERE id = ?', (pet_id,)).fetchone()
         return jsonify({"message": "Pet created", "pet": dict(new_pet)}), 201
-        
+
     except Exception as e:
         conn.rollback()
         return jsonify({"error": str(e)}), 500
@@ -135,30 +135,30 @@ def update_pet(pet_id):
     data = request.get_json()
     updates = []
     params = []
-    
+
     updatable_fields = ['name', 'type', 'breed', 'age', 'description', 'image_url']
-    
+
     for field in updatable_fields:
         if field in data:
             updates.append(f"{field} = ?")
             params.append(data[field])
-    
+
     if not updates:
         return jsonify({"error": "No valid fields to update"}), 400
-    
+
     params.append(pet_id)
-    
+
     conn = get_db_connection()
     try:
         conn.execute(f'UPDATE pets SET {", ".join(updates)} WHERE id = ?', params)
         conn.commit()
-        
+
         updated_pet = conn.execute('SELECT * FROM pets WHERE id = ?', (pet_id,)).fetchone()
         if not updated_pet:
             return jsonify({"error": "Pet not found"}), 404
-            
+
         return jsonify({"message": "Pet updated", "pet": dict(updated_pet)}), 200
-        
+
     except Exception as e:
         conn.rollback()
         return jsonify({"error": str(e)}), 500
@@ -189,8 +189,8 @@ def get_pet(pet_id):
     conn = get_db_connection()
     pet = conn.execute('SELECT * FROM pets WHERE id = ?', (pet_id,)).fetchone()
     conn.close()
-    
+
     if not pet:
         return jsonify({"error": "Pet not found"}), 404
-    
+
     return jsonify(dict(pet)), 200
