@@ -1,5 +1,5 @@
 import { useState } from "react";
-import "./questionnaire.css";
+import "./Questionnaire.css";
 
 interface QuestionnaireProps {
   petId: number;

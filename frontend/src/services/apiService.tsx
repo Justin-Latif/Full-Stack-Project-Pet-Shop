@@ -123,3 +123,24 @@ export const getApplicationStatus = async (userId: string) => {
 
   return await response.json();
 };
+
+
+export const updateApplicationStatus = async (application_id : number, status: string) => {
+  const response = await fetch(`${API_BASE}/admin/application/${application_id}`, {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ application_id, status })
+  });
+
+  if(!response.ok) {
+    const errorData = await response.json();
+    throw new Error(errorData.error || "Failed to update application status");
+  }
+
+  return await response.json();
+};
+
+
+
