@@ -124,6 +124,62 @@ export const getApplicationStatus = async (userId: string) => {
   return await response.json();
 };
 
+interface Pet {
+  name: string;
+  type: string;
+  breed: string;
+  age: number;
+  description: string;
+  image_url?: string;
+}
+
+export const addPet = async (petData: Pet) => {
+    const response = await fetch(`${API_BASE}/pet/`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(petData),
+    });
+
+    if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.error || 'Failed to add pet');
+    }
+
+    return await response.json();
+};
+
+export const updatePet = async (petId: number, petData: Partial<Pet>) => {
+    const response = await fetch(`${API_BASE}/pet/${petId}`, {
+        method: 'PUT',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(petData),
+    });
+
+    if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.error || 'Failed to update pet');
+    }
+
+    return await response.json();
+};
+
+export const deletePet = async (petId: number) => {
+    const response = await fetch(`${API_BASE}/pet/${petId}`, {
+        method: 'DELETE',
+    });
+
+    if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.error || 'Failed to delete pet');
+    }
+
+    return await response.json();
+};
+=======
 
 export const updateApplicationStatus = async (application_id : number, status: string) => {
   const response = await fetch(`${API_BASE}/admin/application/${application_id}`, {
