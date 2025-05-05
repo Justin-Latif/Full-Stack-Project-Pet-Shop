@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { userLogin } from "../../services/apiService";
-
+import "./Login.css";
 
 export default function Login() {
   const [username, setUsername] = useState("");
@@ -12,66 +12,50 @@ export default function Login() {
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    // Simple validation
     if (!username || !password) {
       setError("Please enter both username and password");
       return;
     }
 
     try {
-      await userLogin(username, password);
-      
-      navigate('/pets');
-      
+      const result = await userLogin(username, password);
+
+      if(result?.admin == true) {
+        navigate("/admin");
+      } else {
+        navigate("/pets");
+      }
+
     } catch (err) {
-      setError('Invalid username or password');
+      setError("Invalid username or password");
     }
-
-
   };
 
   return (
-    <div
-      style={{
-        maxWidth: "400px",
-        margin: "50px auto",
-        padding: "20px",
-        border: "1px solid #ddd",
-      }}
-    >
-      <h2>Login to Adopt!</h2>
-      {error && <p style={{ color: "red" }}>{error}</p>}
-      <form onSubmit={handleLogin}>
-        <div style={{ marginBottom: "15px" }}>
-          <label>Username:</label>
-          <input
-            type="text"
-            value={username}
-            onChange={(e) => setUsername(e.target.value)}
-            style={{ width: "90%", padding: "8px" }}
-          />
-        </div>
-        <div style={{ marginBottom: "15px" }}>
-          <label>Password:</label>
-          <input
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            style={{ width: "90%", padding: "8px" }}
-          />
-        </div>
-        <button
-          type="submit"
-          style={{
-            padding: "8px 15px",
-            background: "#007bff",
-            color: "white",
-            border: "none",
-          }}
-        >
-          Login
-        </button>
-      </form>
+    <div className="login-wrapper">
+      <div className="login-container">
+        <h2>Login to Adopt!</h2>
+        {error && <p className="error-text">{error}</p>}
+        <form onSubmit={handleLogin}>
+          <div className="form-group">
+            <label>Username:</label>
+            <input
+              type="text"
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
+            />
+          </div>
+          <div className="form-group">
+            <label>Password:</label>
+            <input
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+            />
+          </div>
+          <button type="submit">Login</button>
+        </form>
+      </div>
     </div>
   );
 }
