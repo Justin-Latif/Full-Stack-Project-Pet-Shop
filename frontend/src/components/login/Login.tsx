@@ -18,8 +18,14 @@ export default function Login() {
     }
 
     try {
-      await userLogin(username, password);
-      navigate("/pets");
+      const result = await userLogin(username, password);
+
+      if(result?.admin == true) {
+        navigate("/admin");
+      } else {
+        navigate("/pets");
+      }
+
     } catch (err) {
       setError("Invalid username or password");
     }
